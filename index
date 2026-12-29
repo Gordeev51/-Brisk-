@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#061428">
+<meta name="app-version" content="brisk-v11">
+<meta property="og:title" content="БРИСК · Регата Кольского залива">
+<meta property="og:description" content="Интерактивная морская гонка: Кольский мост — о. Кильдин — Мурманск. Тряси телефон!">
+<title>БРИСК · Регата Кольского залива — Чиж</title>
+<style>
+:root{
+  --bg:#061428;
+  --card:#0d213d;
+  --card2:#09182e;
+  --line:#1f3d66;
+  --text:#f2f7ff;
+  --muted:#8fa9cf;
+  --acc:#f58220;
+  --acc2:#ff4d6d;
+  --ok:#3ddc97;
+  --info:#47b8ff;
+  --navy:#0b2f6b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--acc);color:#1a0c00;cursor:pointer;transition:transform .08s,opacity .15s,background .15s}
+button:hover{filter:brightness(1.07)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#183359;color:var(--text)}
+button.secondary.active{background:var(--info);color:#031526}
+button.ok{background:var(--ok);color:#042416}
+button.danger{background:var(--acc2);color:#fff}
+button.big{font-size:15.5px;padding:11px 18px}
+button.sm{font-size:12px;padding:6px 10px;border-radius:8px}
+input[type=text],input[type=url],input[type=number],select{
+  font:inherit;padding:9px 11px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card2);color:var(--text);min-width:0;outline:none
+}
+input[type=text]:focus,input[type=url]:focus,select:focus{border-color:var(--info)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text);cursor:pointer;user-select:none}
+
+/* ---------- Пульт ведущего ---------- */
+#wrap{max-width:1280px;margin:0 auto;padding:14px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand-lockup{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-ico{width:42px;height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.brand-ico svg{width:100%;height:100%;display:block}
+.brand-txt{display:flex;flex-direction:column;line-height:1.12}
+.brand-main{font-size:20px;font-weight:900;letter-spacing:.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand-sub{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-top:2px}
+.brand-tag{font-size:11.5px;font-weight:600;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#10294a;border:1px solid var(--line)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#6b7aa1}
+.badge.ok .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.badge.warn .dot{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.badge.err .dot{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0 0 10px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.4}
+.warnbox{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.45);color:#ffd2da;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.4;margin-top:8px}
+.infobox{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.35);color:#c8f7e2;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.4;margin-top:6px}
+.players-box{max-height:175px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:8px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#122b4d;border:1px solid var(--line);border-radius:20px;padding:3px 9px;font-size:12.5px;max-width:220px}
+.chip .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .ct{color:var(--ok);font-variant-numeric:tabular-nums;font-size:11px;font-weight:700}
+.chip b{cursor:pointer;color:var(--acc2);font-size:14px;line-height:1;padding-left:2px}
+.meter{height:12px;background:var(--card2);border-radius:6px;overflow:hidden;flex:1;position:relative;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--info),var(--acc),var(--ok));transition:width .06s linear}
+.meter u{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 4px #000}
+.qr-host{display:flex;gap:14px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
+.qr-host svg{width:168px;height:168px;border-radius:10px;display:block;background:#fff;padding:6px}
+pre.rules{margin:8px 0 0;padding:10px;border-radius:10px;background:#050f1e;border:1px solid var(--line);color:#b7d6ff;font-size:12px;overflow-x:auto;user-select:all}
+
+/* ---------- Сцена 16:9 (Пульт превью + 2-й экран) ---------- */
+#stage{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+  container-type:size;background:#051428;user-select:none;box-shadow:0 16px 48px rgba(0,0,0,.6)
+}
+body.solo #stage{position:fixed;inset:0;aspect-ratio:auto;border-radius:0;z-index:50;height:100%;width:100%;box-shadow:none}
+body.solo #wrap>*:not(#stage){display:none!important}
+body.solo #wrap{max-width:none;padding:0;margin:0}
+
+/* Морской фон + SVG карта Кольского залива */
+#sea-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(circle at 72% 24%,rgba(71,184,255,.16) 0,transparent 48%),
+    radial-gradient(circle at 22% 76%,rgba(245,130,32,.10) 0,transparent 45%),
+    linear-gradient(175deg,#072347 0%,#0a305c 45%,#051b36 100%);
+}
+#bay-map{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+#vessels-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
+
+/* HUD */
+#hud{
+  position:absolute;left:0;right:0;top:0;height:10.5cqh;
+  display:flex;align-items:center;justify-content:space-between;gap:1.8cqw;
+  padding:0 2.2cqw;font-weight:800;z-index:5;
+  background:linear-gradient(180deg,rgba(4,16,34,.86),rgba(4,16,34,.18) 80%,rgba(4,16,34,0))
+}
+#title{display:flex;align-items:center;gap:1cqw;white-space:nowrap}
+.hud-logo{width:5.8cqh;height:5.8cqh;flex-shrink:0}
+.hud-brand-main{font-size:3.3cqh;font-weight:900;letter-spacing:.02em;color:#fff}
+.hud-brand-sub{font-size:1.45cqh;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+#hud-mid{display:flex;flex-direction:column;align-items:center;gap:.25cqh;min-width:0;text-align:center}
+#status-txt{font-size:3.1cqh;color:var(--acc);white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#hud-sub{font-size:1.85cqh;color:#d6e7ff;white-space:nowrap;font-variant-numeric:tabular-nums}
+#timer-box{display:flex;align-items:center;gap:1cqw}
+.t-pill{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(4,15,32,.68);border:1px solid rgba(255,255,255,.18);
+  border-radius:1.4cqh;padding:.3cqh 1.4cqw;min-width:9.2cqw;backdrop-filter:blur(4px)
+}
+.t-pill span{font-size:1.2cqh;text-transform:uppercase;letter-spacing:.08em;color:#a8c2e8;font-weight:700}
+.t-pill b{font-size:4.2cqh;line-height:1.05;font-variant-numeric:tabular-nums}
+#timer.hot{color:var(--acc2);animation:blink .6s infinite alternate}
+@keyframes blink{from{opacity:1}to{opacity:.55}}
+
+/* Лобби (QR поверх карты) */
+#lobby-view{
+  position:absolute;inset:11cqh 2.4cqw 5.8cqh 2.4cqw;z-index:6;
+  display:flex;gap:2.2cqw;align-items:stretch
+}
+.lobby-qr{
+  width:38cqw;flex-shrink:0;background:rgba(5,19,38,.84);border:1px solid rgba(245,130,32,.42);
+  border-radius:2.4cqh;padding:2.2cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px)
+}
+.lobby-qr-frame{background:#fff;border-radius:1.8cqh;padding:1.4cqh;width:33cqh;height:33cqh;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.lobby-qr-frame svg{width:100%;height:100%;display:block}
+.lobby-cta{font-size:2.5cqh;font-weight:800;margin-top:1.5cqh;text-align:center;color:#fff}
+.lobby-room{font-size:3cqh;font-weight:900;color:var(--acc);letter-spacing:.12em;margin-top:.4cqh}
+.lobby-url{font-size:1.55cqh;color:#a8c2e8;margin-top:.4cqh;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lobby-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.6cqh}
+.lobby-hero{
+  background:rgba(5,19,38,.8);border:1px solid rgba(71,184,255,.32);border-radius:2.4cqh;
+  padding:2.1cqh 2.2cqw;display:flex;align-items:center;justify-content:space-between;gap:1.8cqw;backdrop-filter:blur(8px)
+}
+.big-num{font-size:7.6cqh;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--ok)}
+.big-num small{font-size:3.2cqh;color:#a8c2e8;font-weight:700}
+.big-lbl{font-size:2cqh;color:#cfe2ff;margin-top:.5cqh;font-weight:700}
+.lobby-cd{font-size:7.2cqh;font-weight:900;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.lobby-cd.hot{color:var(--acc2)}
+.lobby-roster{
+  flex:1;min-height:0;background:rgba(5,19,38,.74);border:1px solid rgba(255,255,255,.14);
+  border-radius:2.4cqh;padding:1.8cqh 1.8cqw;overflow:hidden;display:flex;flex-direction:column;gap:1cqh
+}
+.lobby-roster-title{font-size:2.1cqh;font-weight:800;color:#dceaff;display:flex;justify-content:space-between}
+.lobby-chips{
+  display:grid;grid-template-columns:repeat(var(--lcols,3),minmax(0,1fr));
+  grid-template-rows:repeat(var(--lrows,1),minmax(0,var(--lch,4.4cqh)));
+  gap:.45cqh .5cqw;align-content:start;overflow:hidden;flex:1;min-height:0
+}
+.lchip{
+  display:flex;align-items:center;gap:.35em;min-width:0;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:.45em;padding:0 .45em;font-size:var(--lfs,1.9cqh);font-weight:700;line-height:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+
+/* Живые катера «Чиж» на карте залива */
+.vessel{
+  position:absolute;left:0;top:0;
+  transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;
+  transition:left .18s linear,top .18s linear;
+  will-change:left,top;
+}
+.vessel-ship{
+  display:flex;align-items:center;justify-content:center;
+  transform:rotate(var(--ang,0deg));
+  transition:transform .16s ease-out;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.65));
+}
+.vessel-ship svg{width:3.6cqh;height:3.6cqh;display:block}
+.vessel.leader .vessel-ship svg{width:4.4cqh;height:4.4cqh;filter:drop-shadow(0 0 8px rgba(245,130,32,.95))}
+.vessel-lbl{
+  margin-top:.15cqh;padding:.12cqh .48cqw;border-radius:999px;
+  font-size:1.3cqh;font-weight:800;white-space:nowrap;max-width:11cqw;overflow:hidden;text-overflow:ellipsis;
+  background:rgba(4,16,34,.82);border:1px solid rgba(255,255,255,.22);color:#fff;line-height:1.15;
+  text-shadow:0 1px 2px #000
+}
+.vessel.r1 .vessel-lbl{border-color:#ffd85c;background:rgba(40,28,0,.9);color:#ffe27a}
+.vessel.r2 .vessel-lbl{border-color:#dbe7f5;color:#eef4fc}
+.vessel.r3 .vessel-lbl{border-color:#f0b98a;color:#ffd0a6}
+.vessel.done .vessel-lbl{border-color:var(--ok);color:#8cffc9}
+.vessel.compact .vessel-lbl{font-size:1.05cqh;padding:.05cqh .32cqw}
+.vessel.compact .vessel-ship svg{width:2.7cqh;height:2.7cqh}
+
+/* Боковой компактный список участников (ФИКСИРОВАННЫЙ порядок, не прыгают!) */
+#race-sidebar{
+  position:absolute;right:1.4cqw;top:11cqh;bottom:5.2cqh;width:21cqw;z-index:5;
+  background:rgba(4,16,34,.78);border:1px solid rgba(71,184,255,.26);
+  border-radius:1.8cqh;padding:1cqh .9cqw;display:flex;flex-direction:column;gap:.5cqh;
+  backdrop-filter:blur(6px)
+}
+.rs-head{font-size:1.55cqh;font-weight:800;color:var(--acc);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+#rs-list{
+  flex:1;min-height:0;overflow:hidden;
+  display:grid;grid-auto-flow:row;
+  grid-template-columns:repeat(var(--rcols,1),minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);
+  gap:.22cqh .35cqw;
+}
+.rs-row{
+  display:grid;grid-template-columns:2.1em minmax(0,1fr) 3.2em;
+  align-items:center;gap:.25em;padding:0 .38em;border-radius:.3em;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);
+  font-size:var(--rfs,1.35cqh);line-height:1;font-variant-numeric:tabular-nums;overflow:hidden;
+}
+.rs-row.r1{border-color:rgba(255,216,92,.75);background:rgba(255,204,51,.14)}
+.rs-row.r2{border-color:rgba(220,232,248,.55);background:rgba(220,232,248,.09)}
+.rs-row.r3{border-color:rgba(240,185,138,.6);background:rgba(240,185,138,.11)}
+.rs-row.done{border-color:rgba(61,220,151,.65)}
+.rs-n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-p{text-align:right;font-weight:800;color:#d6e7ff}
+.rs-row.done .rs-p{color:var(--ok)}
+.rs-d{width:1.6em;font-weight:900;color:var(--acc);font-size:.9em}
+
+/* Нижняя строка */
+#foot-bar{
+  position:absolute;left:2cqw;right:2cqw;bottom:1cqh;height:3.6cqh;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;
+  font-size:1.7cqh;color:#d6e7ff;font-weight:700;z-index:5;font-variant-numeric:tabular-nums
+}
+#foot-bar .pill{background:rgba(4,16,34,.75);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.35cqh 1.2cqw;white-space:nowrap}
+
+/* Оверлей отсчёта / подиума */
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;text-align:center;z-index:8}
+#overlay.dim{background:rgba(3,12,26,.84);backdrop-filter:blur(6px);pointer-events:auto}
+.count{font-size:44cqh;font-weight:900;color:var(--acc);text-shadow:0 0 7cqh rgba(245,130,32,.75);animation:pop .85s ease-out}
+@keyframes pop{from{transform:scale(1.85);opacity:0}30%{opacity:1}to{transform:scale(1)}}
+.go-txt{font-size:20cqh;font-weight:900;color:var(--ok);text-shadow:0 0 6cqh rgba(61,220,151,.85);animation:pop .6s ease-out}
+.podium-wrap{display:flex;width:92cqw;height:80cqh;gap:2.4cqw;align-items:center;justify-content:center}
+.podium{width:54cqw;flex-shrink:0}
+.podium-brand{font-size:1.9cqh;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);margin-bottom:.5cqh}
+.podium h2{font-size:5.2cqh;margin:0 0 2cqh;color:#fff}
+.pcols{display:flex;align-items:flex-end;justify-content:center;gap:1.8cqw}
+.pcol{width:16.5cqw}
+.pcol .e{font-size:7.6cqh;line-height:1.1}
+.pcol .n{font-size:2.7cqh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.3cqh}
+.pcol .v{font-size:2.6cqh;font-weight:900;color:var(--ok);font-variant-numeric:tabular-nums}
+.pcol .b{margin-top:.8cqh;border-radius:1.4cqh 1.4cqh 0 0;font-size:6.2cqh;font-weight:900;color:#140a00;display:flex;align-items:center;justify-content:center}
+.p1 .b{height:27cqh;background:linear-gradient(#ffe27a,#e0a800)}
+.p2 .b{height:19cqh;background:linear-gradient(#f1f4f8,#9aa5b5)}
+.p3 .b{height:13cqh;background:linear-gradient(#f0b98a,#b56a2c)}
+.fin-list{
+  flex:1;min-width:0;max-height:72cqh;background:rgba(10,27,52,.86);border:1px solid rgba(255,255,255,.16);
+  border-radius:2cqh;padding:1.8cqh 1.6cqw;display:flex;flex-direction:column;gap:.7cqh;text-align:left
+}
+.fin-list h3{margin:0 0 .6cqh;font-size:2.4cqh;color:var(--acc);display:flex;justify-content:space-between}
+.fin-row{display:grid;grid-template-columns:3.4cqw minmax(0,1fr) 8.5cqw;align-items:center;gap:.6cqw;font-size:2cqh;padding:.4cqh .7cqw;border-radius:.8cqh;background:rgba(255,255,255,.06);font-variant-numeric:tabular-nums}
+.fin-row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.fin-row .t{text-align:right;font-weight:900;color:var(--ok)}
+.podium-actions{margin-top:1.8cqh;display:flex;justify-content:center;gap:1cqw}
+.podium-actions button{font-size:2cqh;padding:.85cqh 1.6cqw;border-radius:1.2cqh}
+
+#solo-ctrl{position:absolute;right:1cqw;bottom:1cqw;z-index:10;display:flex;gap:6px;opacity:.22;transition:opacity .2s}
+#solo-ctrl:hover{opacity:1}
+#solo-ctrl button{font-size:12px;padding:6px 10px}
+
+/* ---------- Журнал призёров Топ-3 ---------- */
+.hist-list{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto}
+.hist-item{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.hist-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px}
+.hist-head b{color:var(--acc)}
+.hist-meta{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.hist-winners{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}
+.hw-row{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:9px;background:#102544;border:1px solid var(--line);font-size:13px}
+.hw-row.p1{border-color:rgba(255,204,51,.55);background:rgba(255,204,51,.1)}
+.hw-row.p2{border-color:rgba(220,230,245,.42)}
+.hw-row.p3{border-color:rgba(240,185,138,.45)}
+.hw-nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.hw-tm{font-weight:900;color:var(--ok);font-variant-numeric:tabular-nums;font-size:12.5px}
+
+/* ---------- Гость (мобильный телефон — ТОЛЬКО ТРЯСКА!) ---------- */
+#guest{max-width:440px;margin:0 auto;padding:18px 16px 28px;text-align:center;min-height:100vh;display:flex;flex-direction:column}
+.g-brand{display:flex;flex-direction:column;align-items:center;margin:4px 0 8px}
+.g-brand .brand-ico{width:56px;height:56px;margin-bottom:8px}
+.g-brand h1{font-size:24px;margin:0;font-weight:900}
+.g-brand-pill{margin-top:6px;padding:4px 12px;border-radius:999px;background:rgba(245,130,32,.14);border:1px solid rgba(245,130,32,.45);color:var(--acc);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.g-sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.g-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+#guest input[type=text]{width:100%;font-size:18px;padding:13px;text-align:center;margin-bottom:12px}
+#g-enter{width:100%;font-size:17px;padding:15px;border-radius:12px}
+#g-ship-ring{
+  width:184px;height:184px;border-radius:50%;margin:14px auto 12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,#133763,#091c36);
+  border:5px solid var(--line);transition:transform .08s,box-shadow .1s,border-color .15s;
+  user-select:none
+}
+#g-ship-ring.live{border-color:var(--acc)}
+#g-ship-ring.boost{border-color:var(--ok);background:radial-gradient(circle at 50% 40%,#104a42,#09242c)}
+#g-ship-ring svg{width:76px;height:76px;transition:transform .08s}
+#g-ship-ring small{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#d6e7ff;margin-top:6px}
+#g-status{font-size:19px;font-weight:800;min-height:46px;line-height:1.25}
+#g-leg{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:8px;min-height:18px}
+.g-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.g-stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+.g-stat span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.g-stat b{font-size:21px;font-variant-numeric:tabular-nums;color:var(--text)}
+.g-stat b.tm{color:var(--ok)}
+.g-stat b.rk{color:var(--acc)}
+#g-shake-hint{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.35}
+#g-err{color:#ffd2da;font-size:13px;margin-top:10px;line-height:1.4}
+.g-conn{font-size:11.5px;color:var(--muted);margin-top:10px}
+.g-foot{margin-top:auto;padding-top:14px;font-size:11.5px;color:var(--muted)}
+
+/* ---------- Экран входа ---------- */
+#auth-gate{
+  position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 20% 20%,rgba(245,130,32,.14) 0,transparent 42%),linear-gradient(155deg,#051022,#0b2548 55%,#041226)
+}
+.auth-card{width:100%;max-width:410px;background:rgba(13,33,61,.94);border:1px solid rgba(245,130,32,.35);border-radius:20px;padding:28px 24px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.62)}
+.auth-card.shake{animation:eg-shake .36s ease-in-out}
+@keyframes eg-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.auth-logo{width:64px;height:64px;margin:0 auto 12px}
+.auth-title{font-size:25px;font-weight:900;margin:0}
+.auth-author{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-top:4px}
+.auth-role{display:inline-block;margin:10px 0 18px;padding:4px 12px;border-radius:999px;background:rgba(71,184,255,.12);border:1px solid rgba(71,184,255,.32);color:#cce5ff;font-size:12px;font-weight:700}
+.auth-field{position:relative;margin-bottom:12px}
+.auth-field input{width:100%;padding:13px 44px 13px 14px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:#071428;color:var(--text)}
+.auth-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;color:var(--muted);padding:6px 8px;font-size:16px}
+.auth-opt{display:flex;align-items:center;margin:0 0 14px;font-size:13px;color:var(--muted)}
+#auth-submit{width:100%;font-size:16px;padding:13px;border-radius:12px}
+#auth-err{color:#ff94a7;font-size:13px;min-height:19px;margin-top:10px;font-weight:600}
+.auth-note{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--muted);line-height:1.45}
+</style>
+</head>
+<body>
+
+<!-- ==================== ЭКРАН ВХОДА В ПУЛЬТ ==================== -->
+<div id="auth-gate" hidden>
+  <form class="auth-card" id="auth-form" autocomplete="on">
+    <div class="auth-logo"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0b2f6b"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#f58220" stroke-opacity=".65" stroke-width="2"/><path d="M16 40c6-12 24-16 34-8-6 10-22 14-34 8z" fill="#f58220"/><path d="M22 30l12-12 6 12H22z" fill="#fff"/><path d="M14 47c6 3 12-3 18 0s12-3 18 0" stroke="#47b8ff" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <h1 class="auth-title">БРИСК · Регата</h1>
+    <div class="auth-author">Кольский залив · т/х «Чиж»</div>
+    <div class="auth-role">Пульт ведущего · v11 (тряска телефона)</div>
+    <div class="auth-field">
+      <input id="auth-pass" type="password" placeholder="Введите пароль ведущего" autocomplete="current-password" required>
+      <button id="auth-eye" class="auth-eye" type="button" aria-label="Показать пароль">👁</button>
+    </div>
+    <div class="auth-opt">
+      <label class="chk"><input id="auth-rem" type="checkbox"> Запомнить на этом устройстве</label>
+    </div>
+    <button id="auth-submit" class="ok" type="submit">Войти в пульт</button>
+    <div id="auth-err"></div>
+    <div class="auth-note">
+      Гости подключаются по QR-коду без пароля.<br>
+      Второй экран: <code>?screen=КОМНАТА</code>.
+    </div>
+  </form>
+</div>
+
+<!-- ==================== ПУЛЬТ ВЕДУЩЕГО И СЦЕНА ==================== -->
+<div id="wrap" hidden>
+  <div class="topbar" id="host-header">
+    <div class="brand-lockup">
+      <div class="brand-ico"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0b2f6b"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#f58220" stroke-opacity=".65" stroke-width="2"/><path d="M16 40c6-12 24-16 34-8-6 10-22 14-34 8z" fill="#f58220"/><path d="M22 30l12-12 6 12H22z" fill="#fff"/><path d="M14 47c6 3 12-3 18 0s12-3 18 0" stroke="#47b8ff" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="brand-txt">
+        <div class="brand-main">БРИСК · Регата Кольского залива <span class="brand-tag">· катер «Чиж» · <b>v11</b></span></div>
+        <div class="brand-sub">Кольский мост → о. Кильдин → Мурманск · Управление тряской</div>
+      </div>
+    </div>
+    <div class="row">
+      <div id="conn-badge" class="badge"><span class="dot"></span><span id="conn-badge-txt">Проверка связи…</span></div>
+      <button id="btn-sound" class="secondary sm">🔊 Звук: Вкл</button>
+      <button id="btn-logout" class="secondary sm">🔒 Выйти</button>
+    </div>
+  </div>
+
+  <!-- СЦЕНА 16:9: Интерактивная карта Кольского залива -->
+  <div id="stage">
+    <div id="sea-bg"></div>
+
+    <!-- SVG-карта: Мурманск, Кольский мост, залив, Североморск, Полярный, о. Кильдин и замкнутая трасса -->
+    <svg id="bay-map" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="seaGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path d="M64 0H0V64" fill="none" stroke="rgba(120,190,255,0.07)" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#19344e"/>
+          <stop offset="100%" stop-color="#0f2338"/>
+        </linearGradient>
+        <filter id="glowLine" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="3" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Морская сетка координат -->
+      <rect width="1280" height="720" fill="url(#seaGrid)"/>
+
+      <!-- Западный берег Кольского залива (Кола, Кольский мост, Полярный, Гаджиево) -->
+      <path d="M0,0 L425,0 L428,48 L412,102 L386,158 L372,216 L396,268 L368,318 L340,368 L320,425 L292,475 L258,522 L242,575 L220,625 L196,680 L170,720 L0,720 Z" fill="url(#landGrad)" stroke="#2c5980" stroke-width="2"/>
+
+      <!-- Восточный берег (Мурманск, Сафоново, Североморск, выход к Кильдину) -->
+      <path d="M292,720 L312,670 L328,622 L348,572 L378,525 L415,478 L458,432 L498,382 L532,332 L552,272 L556,214 L575,168 L628,158 L692,164 L768,186 L868,205 L965,222 L1035,260 L1035,720 Z" fill="url(#landGrad)" stroke="#2c5980" stroke-width="2"/>
+
+      <!-- Остров Кильдин (северо-восток, Баренцево море) -->
+      <path d="M778,136 C774,104 812,86 856,84 C908,82 958,104 958,136 C958,162 918,176 868,176 C816,176 782,160 778,136 Z" fill="#1e3d5c" stroke="#f58220" stroke-width="2.5"/>
+      <text x="868" y="138" text-anchor="middle" fill="#ffe0bd" font-size="18" font-weight="900" letter-spacing="1">о. КИЛЬДИН</text>
+      <text x="868" y="157" text-anchor="middle" fill="#8fb8e6" font-size="11" font-weight="700">ПОВОРОТНЫЙ БУЙ</text>
+
+      <!-- Подписи залива и городов -->
+      <text x="458" y="138" text-anchor="middle" fill="rgba(160,210,255,0.45)" font-size="16" font-weight="800" font-style="italic" letter-spacing="3">КОЛЬСКИЙ ЗАЛИВ</text>
+      <text x="645" y="72" text-anchor="middle" fill="rgba(160,210,255,0.35)" font-size="14" font-weight="800" font-style="italic" letter-spacing="3">БАРЕНЦЕВО МОРЕ</text>
+
+      <!-- Населённые пункты -->
+      <circle cx="352" cy="242" r="4" fill="#8fb8e6"/><text x="342" y="246" text-anchor="end" fill="#9bc2eb" font-size="12" font-weight="700">Полярный</text>
+      <circle cx="378" cy="186" r="3.5" fill="#8fb8e6"/><text x="368" y="190" text-anchor="end" fill="#9bc2eb" font-size="11" font-weight="700">Гаджиево</text>
+      <circle cx="485" cy="390" r="4.5" fill="#8fb8e6"/><text x="496" y="394" fill="#9bc2eb" font-size="12" font-weight="700">Североморск</text>
+      <circle cx="410" cy="462" r="3.5" fill="#8fb8e6"/><text x="421" y="466" fill="#9bc2eb" font-size="11" font-weight="700">Сафоново</text>
+      <circle cx="342" cy="564" r="5" fill="#f58220"/><text x="355" y="569" fill="#ffffff" font-size="16" font-weight="900">Мурманск</text>
+      <text x="195" y="646" text-anchor="end" fill="#ffb873" font-size="12.5" font-weight="800">Кольский мост</text>
+      <text x="195" y="662" text-anchor="end" fill="#9bc2eb" font-size="11" font-weight="700">СТАРТ / ФИНИШ</text>
+
+      <!-- Кольский мост (пересечение южной части залива) -->
+      <line x1="205" y1="642" x2="322" y2="642" stroke="#f58220" stroke-width="6" stroke-linecap="round"/>
+      <line x1="205" y1="642" x2="322" y2="642" stroke="#ffe4bf" stroke-width="2" stroke-dasharray="7 6"/>
+
+      <!-- Маршрут гонки (выход: Кольский мост -> залив -> севернее о. Кильдин -> возврат в Мурманск) -->
+      <path id="route-path"
+        d="M 262,638
+           C 278,595 304,548 334,498
+           C 365,446 404,394 434,342
+           C 464,290 472,226 472,172
+           C 472,118 525,74 622,60
+           C 728,45 868,42 942,76
+           C 1002,104 1002,162 944,186
+           C 886,210 778,194 692,166
+           C 608,138 528,154 510,214
+           C 492,274 476,338 446,396
+           C 412,462 362,530 318,588
+           C 298,614 282,628 268,638"
+        fill="none" stroke="rgba(71,184,255,0.28)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="route-dash"
+        d="M 262,638
+           C 278,595 304,548 334,498
+           C 365,446 404,394 434,342
+           C 464,290 472,226 472,172
+           C 472,118 525,74 622,60
+           C 728,45 868,42 942,76
+           C 1002,104 1002,162 944,186
+           C 886,210 778,194 692,166
+           C 608,138 528,154 510,214
+           C 492,274 476,338 446,396
+           C 412,462 362,530 318,588
+           C 298,614 282,628 268,638"
+        fill="none" stroke="#47b8ff" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" filter="url(#glowLine)"/>
+
+      <!-- Поворотный буй за о. Кильдин -->
+      <circle cx="984" cy="128" r="9" fill="#f58220" stroke="#fff" stroke-width="2.5"/>
+      <text x="998" y="132" fill="#ffe2b8" font-size="12" font-weight="800">50% Разворот</text>
+
+      <!-- Метка Старт/Финиш -->
+      <circle cx="264" cy="638" r="8" fill="#3ddc97" stroke="#fff" stroke-width="2.5"/>
+    </svg>
+
+    <!-- Слой живых катеров «Чиж» -->
+    <div id="vessels-layer"></div>
+
+    <!-- Компактная фиксированная панель участников справа -->
+    <div id="race-sidebar" hidden>
+      <div class="rs-head">
+        <span>Флот («Чиж»)</span>
+        <span id="rs-count">0</span>
+      </div>
+      <div id="rs-list"></div>
+    </div>
+
+    <div id="hud">
+      <div id="title">
+        <div class="hud-logo"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0b2f6b"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#f58220" stroke-opacity=".65" stroke-width="2"/><path d="M16 40c6-12 24-16 34-8-6 10-22 14-34 8z" fill="#f58220"/><path d="M22 30l12-12 6 12H22z" fill="#fff"/><path d="M14 47c6 3 12-3 18 0s12-3 18 0" stroke="#47b8ff" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div>
+          <div class="hud-brand-main">БРИСК · Регата</div>
+          <div class="hud-brand-sub">Кольский мост — Кильдин — Мурманск</div>
+        </div>
+      </div>
+      <div id="hud-mid">
+        <div id="status-txt">Подключайтесь по QR</div>
+        <div id="hud-sub">Участников: 0 / 200</div>
+      </div>
+      <div id="timer-box">
+        <div class="t-pill" id="elapsed-pill" hidden><span>Прошло</span><b id="elapsed-val">00.0</b></div>
+        <div class="t-pill"><span id="timer-lbl">Таймер</span><b id="timer">45</b></div>
+      </div>
+    </div>
+
+    <!-- Лобби -->
+    <div id="lobby-view">
+      <div class="lobby-qr">
+        <div class="lobby-qr-frame" id="stage-qr"></div>
+        <div class="lobby-cta">Сканируй и тряси телефон!</div>
+        <div class="lobby-room">КОМНАТА: <span id="stage-room">----</span></div>
+        <div class="lobby-url" id="stage-url"></div>
+      </div>
+      <div class="lobby-info">
+        <div class="lobby-hero">
+          <div>
+            <div class="big-num"><span id="lobby-count">0</span><small> / 200</small></div>
+            <div class="big-lbl">Катеров «Чиж» на линии старта (Кольский мост)</div>
+          </div>
+          <div id="lobby-cd-wrap" hidden style="text-align:right">
+            <div class="big-lbl" style="margin:0 0 .4cqh">До старта</div>
+            <div class="lobby-cd" id="lobby-cd">00:00</div>
+          </div>
+        </div>
+        <div class="lobby-roster">
+          <div class="lobby-roster-title">
+            <span>Подключённый флот</span>
+            <span id="lobby-more" style="color:var(--acc)"></span>
+          </div>
+          <div class="lobby-chips" id="lobby-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="foot-bar">
+      <div class="pill" id="fb-left">⚓ БРИСК · т/х «Чиж» · Трясите телефон влево-вправо!</div>
+      <div class="pill" id="fb-right">Финишировали: 0 / 0</div>
+    </div>
+
+    <div id="overlay"></div>
+
+    <div id="solo-ctrl" hidden>
+      <span class="muted" style="align-self:center;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700">v11</span>
+      <button id="solo-full" class="secondary">⛶ Полный экран (F)</button>
+      <button id="solo-x" class="secondary">✕ Назад к пульту (Esc)</button>
+    </div>
+  </div>
+
+  <!-- Панель управления ведущего -->
+  <div class="grid" id="panel">
+    <div class="card">
+      <h3>Управление регатой <span id="p-counter" style="color:var(--ok)">0 / 200</span></h3>
+      <div class="row" style="margin-bottom:8px">
+        <button id="btn-start" class="big ok">СТАРТ (3-2-1)</button>
+        <button id="btn-stop" class="big danger">Стоп</button>
+        <button id="btn-reset" class="secondary">Сброс</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <button id="btn-screen" class="secondary" style="flex:1">🖥 Открыть 2-й экран для зрителей</button>
+        <button id="btn-solo" class="secondary">На весь экран</button>
+      </div>
+      <div class="row" style="margin-bottom:6px">
+        <button id="btn-bots4" class="secondary sm">+4 катера</button>
+        <button id="btn-bots20" class="secondary sm">+20</button>
+        <button id="btn-bots50" class="secondary sm">+50</button>
+        <button id="btn-clear" class="secondary sm">Очистить всех</button>
+        <button id="btn-csv" class="secondary sm">⬇ CSV</button>
+      </div>
+      <div class="row" style="margin-bottom:6px">
+        <span class="muted">Тест N:</span>
+        <button type="button" class="secondary sm bpreset" data-n="5">5</button>
+        <button type="button" class="secondary sm bpreset" data-n="16">16</button>
+        <button type="button" class="secondary sm bpreset" data-n="30">30</button>
+        <button type="button" class="secondary sm bpreset" data-n="56">56</button>
+      </div>
+      <div id="players" class="players-box"></div>
+      <div id="host-log" class="muted" style="margin-top:6px"></div>
+    </div>
+
+    <div class="card">
+      <h3>2-й экран, таймер и чувствительность тряски</h3>
+      <div class="row" style="margin-bottom:8px" id="smode-btns">
+        <button class="secondary sm active" data-m="auto">Авто (QR → Карта)</button>
+        <button class="secondary sm" data-m="lobby">QR + Отсчёт</button>
+        <button class="secondary sm" data-m="race">Карта гонки</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <label class="chk"><input id="chk-stop-first" type="checkbox"> Стоп по 1-му финишу</label>
+        <label class="chk"><input id="chk-show-podium" type="checkbox" checked> Подиум на финише</label>
+      </div>
+      <div class="muted" style="margin:6px 0 4px"><b>Длительность гонки: <span id="dur-val">45</span> сек</b></div>
+      <input id="dur" type="range" min="20" max="120" value="45">
+      <div class="row" style="margin-top:6px;margin-bottom:10px">
+        <button class="secondary sm durq" data-d="30">30 с</button>
+        <button class="secondary sm durq" data-d="45">45 с</button>
+        <button class="secondary sm durq" data-d="60">60 с</button>
+        <button class="secondary sm durq" data-d="90">90 с</button>
+      </div>
+      <div class="muted"><b>Чувствительность тряски (на все телефоны): <span id="sens-val">55</span>%</b></div>
+      <input id="sens" type="range" min="15" max="95" value="55">
+      <div class="muted" style="margin-top:3px">Выше — быстрее разгоняется катер при лёгкой тряске телефона влево-вправо.</div>
+    </div>
+
+    <div class="card wide">
+      <h3>
+        <span>🏆 Зафиксированный журнал призёров (Топ-3)</span>
+        <span class="row">
+          <button id="btn-hist-csv" class="secondary sm" type="button">⬇ Экспорт CSV</button>
+          <button id="btn-hist-clear" class="secondary sm" type="button">Очистить журнал</button>
+        </span>
+      </h3>
+      <div class="muted" style="margin-bottom:8px">
+        Результаты каждого заезда сохраняются в браузере и Firebase (<code>/rooms/КОМНАТА/history/</code>) — отключение гостей, «Сброс» и «Очистить всех» их не удаляют.
+      </div>
+      <div id="hist-list" class="hist-list">
+        <div class="muted">Завершённых заездов пока нет.</div>
+      </div>
+    </div>
+
+    <div class="card wide">
+      <h3>Подключение гостей с телефонов (QR-код, GitHub Pages, Firebase)</h3>
+      <div class="row" style="margin-bottom:8px">
+        <input id="db-url" type="url" placeholder="https://...firebasedatabase.app" style="flex:2;min-width:240px">
+        <button id="btn-db" class="secondary">Сохранить БД</button>
+        <button id="btn-test-conn" class="ok">Диагностика связи</button>
+        <button id="btn-new-room" class="secondary">Новая комната</button>
+        <button id="btn-test-guest" class="secondary">Открыть тест гостя</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <span class="muted">Базовый адрес сайта:</span>
+        <input id="base-override" type="url" placeholder="Авто (текущий адрес)" style="flex:1;min-width:220px">
+        <button id="btn-base" class="secondary sm">Применить</button>
+      </div>
+      <div id="file-warn" class="warnbox" hidden>
+        ⚠ Файл открыт локально с диска (<code>file:///</code>). Для работы датчика движения и связи на телефонах загрузите файл как <b>index.html</b> на <b>GitHub Pages</b> (HTTPS).
+      </div>
+      <div class="qr-host">
+        <div id="qr-target"></div>
+        <div style="flex:1;min-width:260px">
+          <div class="row" style="margin-bottom:6px">
+            <span class="muted">Комната: <b id="room-code" style="color:var(--acc);font-size:15px"></b></span>
+            <button id="btn-copy-link" class="secondary sm">Копировать ссылку гостя</button>
+            <button id="btn-copy-screen" class="secondary sm">Копировать ссылку 2-го экрана</button>
+          </div>
+          <input id="join-link" type="text" readonly style="width:100%;font-size:13px">
+          <div id="conn-log" class="muted" style="margin-top:8px;white-space:pre-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ГОСТЬ (МОБИЛЬНЫЙ ТЕЛЕФОН — ТОЛЬКО ТРЯСКА!) ==================== -->
+<div id="guest" hidden>
+  <div class="g-brand">
+    <div class="brand-ico"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0b2f6b"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#f58220" stroke-opacity=".65" stroke-width="2"/><path d="M16 40c6-12 24-16 34-8-6 10-22 14-34 8z" fill="#f58220"/><path d="M22 30l12-12 6 12H22z" fill="#fff"/><path d="M14 47c6 3 12-3 18 0s12-3 18 0" stroke="#47b8ff" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <h1>БРИСК · Регата</h1>
+    <div class="g-brand-pill">т/х «Чиж» · Кольский залив</div>
+  </div>
+  <div class="g-sub">Комната <b id="g-room" style="color:var(--acc)"></b> · Тряси телефон!</div>
+
+  <div id="g-join" class="g-card">
+    <input id="g-name" type="text" placeholder="Ваше имя или команда" maxlength="18" autocomplete="off">
+    <button id="g-enter" class="big ok">На старт! ⚓</button>
+    <div class="muted" style="margin-top:10px">
+      Никаких кнопок во время гонки и никакого микрофона — просто <b>тряси телефон влево-вправо</b>!
+    </div>
+  </div>
+
+  <div id="g-play" class="g-card" hidden>
+    <div id="g-status">Ждём старта…</div>
+    <div id="g-leg">Кольский мост → о. Кильдин → Мурманск</div>
+    <div id="g-ship-ring">
+      <svg id="g-ship-svg" viewBox="0 0 64 64" fill="none">
+        <path d="M10 38c8-13 30-18 44-8-8 12-28 16-44 8z" fill="#f58220"/>
+        <path d="M18 28l15-15 8 15H18z" fill="#fff"/>
+        <path d="M10 47c7 3 14-3 22 0s14-3 22 0" stroke="#47b8ff" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <small id="g-ring-lbl">ТРЯСИ ТЕЛЕФОН!</small>
+    </div>
+    <div class="row" style="margin-bottom:4px">
+      <span class="muted" style="font-size:11.5px">Темп</span>
+      <div class="meter" style="height:14px"><i id="g-shake-bar"></i></div>
+    </div>
+    <div id="g-shake-hint">Тряси телефон влево-вправо, чтобы катер «Чиж» нёсся по заливу!</div>
+
+    <div class="g-stats">
+      <div class="g-stat"><span>Маршрут</span><b id="g-pc">0%</b></div>
+      <div class="g-stat"><span>Время</span><b id="g-time" class="tm">0.0 с</b></div>
+      <div class="g-stat"><span>Место</span><b id="g-rank" class="rk">—</b></div>
+    </div>
+    <div class="meter" style="height:14px"><i id="g-bar" style="background:linear-gradient(90deg,var(--acc),var(--ok))"></i></div>
+    <div id="g-rejoin" hidden style="margin-top:12px">
+      <button id="btn-rejoin" class="secondary">Войти снова</button>
+    </div>
+    <div class="g-conn" id="g-conn">Подключено к регате</div>
+  </div>
+
+  <div id="g-err"></div>
+  <div class="g-foot">ООО «БРИСК» · Мурманск · Кольский залив</div>
+</div>
+
+<script>
+"use strict";
+const DEFAULT_DB = "https://elki-gonki-default-rtdb.europe-west1.firebasedatabase.app";
+const APP_VERSION = "brisk-v11";
+const MAX_PLAYERS = 200;
+const AUTH_SALT = "elki-mg-2026";
+const AUTH_HASH = "2464982afb4b467c1bc4274a637d3a86495b1b30efed6e7b87d8bf7ada2fa9a8";
+const AUTH_KEY = "eg_auth_v1";
+const HIST_KEY = "brisk_winners_history_v1";
+
+const SHIP_COLORS = [
+  "#f58220","#47b8ff","#3ddc97","#ffd84d","#ff5d7a","#b784ff",
+  "#00e5ff","#ff9f43","#2ed573","#ff6b81","#70a1ff","#eccc68"
+];
+
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const MODE = qs.has("join") ? "guest" : qs.has("screen") ? "screen" : "host";
+
+function ls(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){} return null; }
+function ss(k, v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); }catch(e){} return null; }
+function code(n){ const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<n;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+const cleanDb = u => (u||"").trim().replace(/\/+$/,"").replace(/\.json$/,"");
+const cleanBase = u => (u||"").trim().split(/[?#]/)[0];
+
+let DB = cleanDb(qs.get("db") || (MODE==="host" ? ls("eg_db") : "") || DEFAULT_DB);
+let ROOM = (qs.get("join") || qs.get("screen") || "").replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,10);
+if(MODE==="host"){ ROOM = (ls("brisk_room") || code(4)).replace(/[^A-Za-z0-9]/g,"").toUpperCase(); ls("brisk_room", ROOM); }
+if(!ROOM) ROOM = "MAIN";
+let BASE = (MODE==="host" && ls("eg_base")) ? cleanBase(ls("eg_base")) : cleanBase(location.href);
+
+function fmtTime(ms){ return (ms==null || !isFinite(ms) || ms<0) ? "—" : (ms/1000).toFixed(2)+" с"; }
+function fmtClock(sec){ sec=Math.max(0,Math.ceil(sec)); const m=Math.floor(sec/60), s=sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+function fmtSec1(ms){ return Math.max(0, ms/1000).toFixed(1); }
+function buildJoinLink(){ const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : ""; return BASE + "?join=" + ROOM + useDb; }
+function buildScreenLink(){ const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : ""; return BASE + "?screen=" + ROOM + "&v=11" + useDb; }
+
+/* ---------- Звуки ---------- */
+const Sfx = {
+  enabled: true, ac: null,
+  unlock(){
+    if(!this.enabled) return;
+    try{
+      if(!this.ac){ const AC = window.AudioContext || window.webkitAudioContext; if(AC) this.ac = new AC(); }
+      if(this.ac && this.ac.state==="suspended") this.ac.resume().catch(()=>{});
+    }catch(e){}
+  },
+  tone(freq, dur, type="sine", vol=0.14, delay=0){
+    if(!this.enabled || !this.ac || this.ac.state!=="running") return;
+    try{
+      const t = this.ac.currentTime + delay, o = this.ac.createOscillator(), g = this.ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+0.015); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+      o.connect(g); g.connect(this.ac.destination); o.start(t); o.stop(t+dur+0.02);
+    }catch(e){}
+  },
+  beep(){ this.tone(520, 0.16, "triangle", 0.16); },
+  go(){ this.tone(660, 0.12, "triangle", 0.16, 0); this.tone(880, 0.28, "triangle", 0.2, 0.08); },
+  finish(){ this.tone(523.25,0.18,"triangle",0.15,0); this.tone(659.25,0.18,"triangle",0.15,0.12); this.tone(783.99,0.22,"triangle",0.16,0.24); this.tone(1046.5,0.48,"triangle",0.18,0.36); }
+};
+document.addEventListener("pointerdown", ()=>Sfx.unlock(), {passive:true});
+
+/* ---------- Канал связи ---------- */
+let bc = null;
+try{ bc = new BroadcastChannel("brisk-regatta-v11-"+ROOM); }catch(e){}
+function fb(method, path, data){
+  const url = DB + path + ".json";
+  const opt = { method, cache: "no-store" };
+  if(data !== undefined) opt.body = JSON.stringify(data);
+  return fetch(url, opt);
+}
+
+/* ---------- Генератор QR ---------- */
+function makeQR(text){
+  const bytes = Array.from(new TextEncoder().encode(text));
+  const T = [null,[26,7,1,19,0,0],[44,10,1,34,0,0],[70,15,1,55,0,0],[100,20,1,80,0,0],[134,26,1,108,0,0],[172,18,2,68,0,0],[196,20,2,78,0,0],[242,24,2,97,0,0],[292,30,2,116,0,0],[346,18,2,68,2,69]];
+  const AL = [null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  let ver=0, dataLen=0;
+  for(let v=1;v<T.length;v++){ const d=T[v][2]*T[v][3]+T[v][4]*T[v][5], hdr=v<=9?2:3; if(bytes.length<=d-hdr){ ver=v; dataLen=d; break; } }
+  if(!ver) return null;
+  const bits=[], put=(val,n)=>{ for(let i=n-1;i>=0;i--) bits.push((val>>>i)&1); };
+  put(4,4); put(bytes.length,ver<=9?8:16); bytes.forEach(b=>put(b,8)); put(0,Math.min(4,dataLen*8-bits.length));
+  while(bits.length%8) bits.push(0);
+  const data=[]; for(let i=0;i<bits.length;i+=8){ let b=0; for(let j=0;j<8;j++) b=(b<<1)|bits[i+j]; data.push(b); }
+  for(let pad=0xEC; data.length<dataLen; pad^=0xEC^0x11) data.push(pad);
+  const mul=(x,y)=>{ let z=0; for(let i=7;i>=0;i--){ z=(z<<1)^((z>>>7)*0x11D); z^=((y>>>i)&1)*x; } return z; };
+  const [,ecLen,b1,d1,b2,d2]=T[ver], div=new Array(ecLen).fill(0); div[ecLen-1]=1; let root=1;
+  for(let i=0;i<ecLen;i++){ for(let j=0;j<ecLen;j++){ div[j]=mul(div[j],root); if(j+1<ecLen) div[j]^=div[j+1]; } root=mul(root,2); }
+  const blocks=[], ecs=[], counts=[]; for(let i=0;i<b1;i++) counts.push(d1); for(let i=0;i<b2;i++) counts.push(d2);
+  let off=0;
+  for(const len of counts){ const d=data.slice(off,off+len); off+=len; const r=new Array(ecLen).fill(0); for(const x of d){ const f=x^r.shift(); r.push(0); for(let i=0;i<ecLen;i++) r[i]^=mul(div[i],f); } blocks.push(d); ecs.push(r); }
+  const cw=[], maxD=Math.max(d1,d2);
+  for(let i=0;i<maxD;i++) for(let b=0;b<blocks.length;b++) if(i<blocks[b].length) cw.push(blocks[b][i]);
+  for(let i=0;i<ecLen;i++) for(let b=0;b<ecs.length;b++) cw.push(ecs[b][i]);
+  const n=ver*4+17, M=[], F=[]; for(let i=0;i<n;i++){ M.push(new Array(n).fill(0)); F.push(new Array(n).fill(0)); }
+  const set=(x,y,v)=>{ M[y][x]=v?1:0; F[y][x]=1; };
+  for(let i=0;i<n;i++){ set(6,i,i%2===0); set(i,6,i%2===0); }
+  const finder=(cx,cy)=>{ for(let dy=-4;dy<=4;dy++) for(let dx=-4;dx<=4;dx++){ const x=cx+dx,y=cy+dy; if(x<0||x>=n||y<0||y>=n) continue; const d=Math.max(Math.abs(dx),Math.abs(dy)); set(x,y,d!==2&&d!==4); } };
+  finder(3,3); finder(n-4,3); finder(3,n-4);
+  const al=AL[ver], k=al.length;
+  for(let i=0;i<k;i++) for(let j=0;j<k;j++){ if((i===0&&j===0)||(i===0&&j===k-1)||(i===k-1&&j===0)) continue; for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++) set(al[i]+dx,al[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1); }
+  const fd=(1<<3)|0; let rem=fd; for(let i=0;i<10;i++) rem=(rem<<1)^((rem>>>9)*0x537);
+  const fbits=((fd<<10)|rem)^0x5412, g=i=>(fbits>>>i)&1;
+  for(let i=0;i<=5;i++) set(8,i,g(i)); set(8,7,g(6)); set(8,8,g(7)); set(7,8,g(8));
+  for(let i=9;i<15;i++) set(14-i,8,g(i)); for(let i=0;i<8;i++) set(n-1-i,8,g(i)); for(let i=8;i<15;i++) set(8,n-15+i,g(i)); set(8,n-8,1);
+  if(ver>=7){ let r=ver; for(let i=0;i<12;i++) r=(r<<1)^((r>>>11)*0x1F25); const vb=(ver<<12)|r; for(let i=0;i<18;i++){ const bit=(vb>>>i)&1,a=n-11+i%3,b=Math.floor(i/3); set(a,b,bit); set(b,a,bit); } }
+  let bi=0;
+  for(let right=n-1;right>=1;right-=2){ if(right===6) right=5; for(let vert=0;vert<n;vert++) for(let j=0;j<2;j++){ const x=right-j,up=((right+1)&2)===0,y=up?n-1-vert:vert; if(!F[y][x]&&bi<cw.length*8){ M[y][x]=(cw[bi>>>3]>>>(7-(bi&7)))&1; bi++; } } }
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(!F[y][x]&&(x+y)%2===0) M[y][x]^=1;
+  return M;
+}
+function qrSvg(text){
+  const M = makeQR(text); if(!M) return "";
+  const n=M.length, q=4; let d="";
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(M[y][x]) d+="M"+(x+q)+" "+(y+q)+"h1v1h-1z";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+2*q)+' '+(n+2*q)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+}
+
+/* ---------- Геометрия трассы (SVG path -> координаты % на сцене + угол курса) ---------- */
+function getRoutePoint(pct){
+  const path = $("route-path");
+  if(!path || !path.getTotalLength) return { x: 20, y: 88, ang: -60 };
+  const len = path.getTotalLength();
+  const f = Math.max(0, Math.min(1, pct / 100));
+  const d = f * len;
+  const pt = path.getPointAtLength(d);
+  const pt2 = path.getPointAtLength(Math.min(len, d + 4));
+  const pt1 = path.getPointAtLength(Math.max(0, d - 4));
+  const ang = Math.atan2(pt2.y - pt1.y, pt2.x - pt1.x) * 180 / Math.PI;
+  return { x: (pt.x / 1280) * 100, y: (pt.y / 720) * 100, ang };
+}
+function shipSvg(color){
+  return '<svg viewBox="0 0 48 32" xmlns="http://www.w3.org/2000/svg">'
+    + '<path d="M4 10 L32 8 L46 16 L32 24 L4 22 Q8 16 4 10 Z" fill="'+color+'" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>'
+    + '<rect x="14" y="12" width="13" height="8" rx="2.5" fill="#eaf4ff"/>'
+    + '<path d="M29 12 L37 16 L29 20 Z" fill="#0b2f6b"/>'
+    + '</svg>';
+}
+
+function sortPlayers(ps){
+  return ps.slice().sort((a,b)=>{
+    const af=a.ft!=null, bf=b.ft!=null;
+    if(af&&bf) return a.ft-b.ft;
+    if(af) return -1;
+    if(bf) return 1;
+    if((b.p||0)!==(a.p||0)) return (b.p||0)-(a.p||0);
+    return (a.o||0)-(b.o||0);
+  });
+}
+
+let stageQrKey="", lastVesselEls={}, lastSidebarKey="", lastLobbyKey="", lastSfxKey="", onTogglePodium=null;
+function ensureStageQr(link, room){
+  const k = link + "|" + room;
+  if(k === stageQrKey) return;
+  stageQrKey = k;
+  const svg = qrSvg(link) || '<span style="color:#111;font-size:12px">Длинная ссылка</span>';
+  $("stage-qr").innerHTML = svg;
+  $("stage-room").textContent = room;
+  $("stage-url").textContent = link.replace(/^https?:\/\//,"");
+}
+
+function renderStage(v, isScreenWindow){
+  const st = v.status || "idle";
+  const ps = v.players || [];
+  const total = ps.length;
+  const finished = ps.filter(p=>p.ft!=null).length;
+  const sorted = sortPlayers(ps);
+  const rankMap = {};
+  sorted.forEach((p, idx)=>{ rankMap[p.id] = idx + 1; });
+
+  ensureStageQr(v.joinLink || buildJoinLink(), v.room || ROOM);
+
+  const sfxKey = (isScreenWindow ? "S" : "H") + ":" + st + ":" + (v.count||0) + ":" + (v.raceId||0);
+  if(isScreenWindow && sfxKey !== lastSfxKey){
+    lastSfxKey = sfxKey;
+    if(st==="countdown" && v.count>=1 && v.count<=3) Sfx.beep();
+    else if(st==="running" && (v.elapsedMs||0)<1200) Sfx.go();
+    else if(st==="finished") Sfx.finish();
+  }
+
+  let mode = v.screenMode || "auto";
+  if(mode === "auto") mode = st === "idle" ? "lobby" : "race";
+
+  $("elapsed-pill").hidden = !(st==="running" || st==="finished");
+  $("elapsed-val").textContent = fmtSec1(v.elapsedMs||0);
+  $("timer-lbl").textContent = st==="running" ? "Осталось" : "Гонка";
+  const left = Math.ceil(v.left||0);
+  $("timer").textContent = left;
+  $("timer").classList.toggle("hot", st==="running" && left<=5);
+
+  $("status-txt").textContent =
+    st==="running" ? "ТРЯСИТЕ ТЕЛЕФОНЫ! ⚡" :
+    st==="countdown" ? "ПРИГОТОВИЛИСЬ!" :
+    st==="finished" ? "ФИНИШ! ИТОГИ РЕГАТЫ" : "СКАНИРУЙТЕ QR-КОД!";
+  $("hud-sub").textContent = "Катеров «Чиж»: " + total + " / " + MAX_PLAYERS + (st!=="idle" ? " · Финиш: " + finished : "");
+  $("fb-right").textContent = "Финишировали: " + finished + " / " + total;
+
+  $("lobby-view").hidden = mode !== "lobby";
+  $("race-sidebar").hidden = (mode !== "race" || total === 0);
+
+  if(mode === "lobby"){
+    $("lobby-count").textContent = total;
+    const list = ps.slice().reverse();
+    const lc = total<=16 ? 2 : total<=36 ? 3 : total<=70 ? 4 : 5;
+    const lr = Math.max(1, Math.ceil(total / lc));
+    const lbox = $("lobby-chips");
+    lbox.style.setProperty("--lcols", lc);
+    lbox.style.setProperty("--lrows", lr);
+    lbox.style.setProperty("--lch", Math.min(4.4, (48 - (lr-1)*0.45)/lr).toFixed(2)+"cqh");
+    lbox.style.setProperty("--lfs", Math.max(1.0, Math.min(1.9, (46/Math.max(1,lr))*0.52)).toFixed(2)+"cqh");
+    const lk = list.map(p=>p.id+":"+p.s+":"+p.n).join("|") + "#" + total;
+    if(lk !== lastLobbyKey){
+      lastLobbyKey = lk;
+      lbox.innerHTML = list.length
+        ? list.map(p=>'<span class="lchip"><span style="color:'+SHIP_COLORS[p.s%SHIP_COLORS.length]+'">🚤</span> <span>'+esc(p.n)+'</span></span>').join("")
+        : '<span class="lchip" style="opacity:.65;grid-column:1/-1;justify-content:center">Ждём первые экипажи…</span>';
+      $("lobby-more").textContent = total > 0 ? ("По факту QR: " + total) : "";
+    }
+  }
+
+  // Отрисовка живых катеров «Чиж» на карте залива
+  const layer = $("vessels-layer");
+  const alive = new Set();
+  const compact = total > 24;
+  // Фиксированный порядок регистрации — никаких перепрыгиваний в списке!
+  const fixedList = ps.slice().sort((a,b)=>(a.o??0)-(b.o??0));
+
+  fixedList.forEach((p, idx)=>{
+    alive.add(p.id);
+    let el = lastVesselEls[p.id];
+    const col = SHIP_COLORS[(p.s || idx) % SHIP_COLORS.length];
+    if(!el){
+      el = document.createElement("div");
+      el.className = "vessel";
+      el.innerHTML = '<div class="vessel-ship">' + shipSvg(col) + '</div><div class="vessel-lbl"></div>';
+      lastVesselEls[p.id] = el;
+      layer.appendChild(el);
+    }
+    const pct = Math.max(0, Math.min(100, +p.p || 0));
+    const pt = getRoutePoint(pct);
+    // Небольшое поперечное разведение экипажей, чтобы катера не слипались в одну точку
+    const laneSpread = ((idx % 5) - 2) * (total > 20 ? 0.55 : 0.85);
+    const rad = (pt.ang + 90) * Math.PI / 180;
+    const ox = Math.cos(rad) * laneSpread;
+    const oy = Math.sin(rad) * laneSpread;
+    el.style.left = (pt.x + ox).toFixed(2) + "%";
+    el.style.top = (pt.y + oy).toFixed(2) + "%";
+    el.style.setProperty("--ang", pt.ang.toFixed(1) + "deg");
+    const r = rankMap[p.id] || (idx + 1);
+    el.style.zIndex = String(p.ft != null ? 5 : (100 - Math.min(90, r)));
+    el.classList.toggle("r1", r===1);
+    el.classList.toggle("r2", r===2);
+    el.classList.toggle("r3", r===3);
+    el.classList.toggle("leader", r===1 && pct>0);
+    el.classList.toggle("done", p.ft != null);
+    el.classList.toggle("compact", compact);
+    const lbl = el.children[1];
+    const txt = (r<=3 && pct>0 ? r+". " : "") + p.n;
+    if(lbl.textContent !== txt) lbl.textContent = txt;
+    el.hidden = (mode === "lobby");
+  });
+  Object.keys(lastVesselEls).forEach(id=>{
+    if(!alive.has(id)){ lastVesselEls[id].remove(); delete lastVesselEls[id]; }
+  });
+
+  // Фиксированный боковой список участников (по регистрации, БЕЗ прыжков!)
+  if(mode === "race" && total > 0){
+    $("rs-count").textContent = total;
+    const rcols = total <= 28 ? 1 : 2;
+    const rows = Math.ceil(total / rcols);
+    const rsBox = $("rs-list");
+    rsBox.style.setProperty("--rcols", rcols);
+    rsBox.style.setProperty("--rfs", Math.max(0.82, Math.min(1.55, (72 / Math.max(1, rows)) * 0.56)).toFixed(2) + "cqh");
+    const sk = fixedList.map(p=>p.id+":"+Math.round(p.p||0)+":"+(p.ft!=null?p.ft:"")+":"+(rankMap[p.id]||0)).join("|");
+    if(sk !== lastSidebarKey){
+      lastSidebarKey = sk;
+      rsBox.innerHTML = fixedList.map((p, idx)=>{
+        const r = rankMap[p.id] || (idx+1);
+        const cls = (p.ft!=null ? " done" : "") + (r<=3 ? " r"+r : "");
+        const val = p.ft!=null ? (p.ft/1000).toFixed(1)+"с" : Math.round(p.p||0)+"%";
+        return '<div class="rs-row'+cls+'"><span class="rs-d">'+(idx+1)+'.</span><span class="rs-n">'+esc(p.n)+'</span><span class="rs-p">'+val+'</span></div>';
+      }).join("");
+    }
+  }
+
+  // Оверлей: 3-2-1 / СТАРТ / Подиум Топ-3
+  const ov = $("overlay");
+  let key="n", html="", dim=false;
+  if(st==="countdown"){
+    key="c"+v.count; html='<div class="count">'+Math.max(1,v.count||1)+'</div>';
+  } else if(st==="running" && (v.elapsedMs||0)<900){
+    key="go"+v.raceId; html='<div class="go-txt">ПОЛНЫЙ ВПЕРЁД!</div>';
+  } else if(st==="finished" && mode!=="lobby" && v.showPodium!==false){
+    key="f"+(v.raceId||0)+":"+sorted.slice(0,10).map(p=>p.id+(p.ft||0)+Math.round(p.p||0)).join(",");
+    dim=true;
+    const col=(i,c)=>{
+      const p=sorted[i]; if(!p) return '<div class="pcol"></div>';
+      const val=p.ft!=null?fmtTime(p.ft):Math.round(p.p||0)+"%";
+      return '<div class="pcol '+c+'"><div class="e">🚤</div><div class="n">'+esc(p.n)+'</div><div class="v">'+val+'</div><div class="b">'+(i+1)+'</div></div>';
+    };
+    const rest=sorted.slice(3,12).map((p,i)=>
+      '<div class="fin-row"><b style="color:var(--acc)">#'+(i+4)+'</b><span class="n">'+esc(p.n)+'</span><span class="t">'+(p.ft!=null?fmtTime(p.ft):Math.round(p.p||0)+"%")+'</span></div>'
+    ).join("");
+    html='<div class="podium-wrap">'
+      + '<div class="podium"><div class="podium-brand">БРИСК · Регата Кольского залива · «Чиж»</div><h2>🏆 Победители</h2><div class="pcols">'+col(1,"p2")+col(0,"p1")+col(2,"p3")+'</div>'
+      + '<div class="podium-actions"><button type="button" class="secondary" id="btn-ov-all">🗺 Показать карту ('+total+')</button></div></div>'
+      + (rest ? '<div class="fin-list"><h3><span>Экипажи</span><span>Всего: '+total+'</span></h3>'+rest+'</div>' : "")
+      + '</div>';
+  }
+  if(ov.dataset.k !== key){
+    ov.dataset.k = key; ov.innerHTML = html; ov.classList.toggle("dim", dim);
+    const b = $("btn-ov-all"); if(b) b.onclick = ()=>{ if(onTogglePodium) onTogglePodium(false); };
+  }
+}
+
+function toggleFull(){
+  try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){}
+}
+$("stage").addEventListener("dblclick", toggleFull);
+
+/* =====================================================================
+   ВЕДУЩИЙ (HOST)
+   ===================================================================== */
+function initHost(){
+  const S = {
+    status:"idle", duration:45, left:45, elapsedMs:0, count:0, raceId:0, clearId:0,
+    goAt:0, endAt:0, stopOnFirst:false, screenMode:"auto", showPodium:true,
+    sens:55, players:{}, order:[], banned:new Set()
+  };
+  let botN=0, lastT=performance.now(), lastMetaPush=0, lastMetaJs="", metaInflight=false;
+  let lastBoardPush=0, lastBoardJs="", boardInflight=false, pollTimer=null, pollInflight=false, pollBackoff=650, listKey="", lastSfxHost="";
+
+  const log = t => { $("host-log").textContent = t; };
+  const setConnBadge = (cls, txt) => { $("conn-badge").className="badge "+cls; $("conn-badge-txt").textContent=txt; };
+  if(location.protocol==="file:") $("file-warn").hidden = false;
+
+  function addPlayer(id, n, extra){
+    if(S.players[id] || S.order.length>=MAX_PLAYERS) return false;
+    S.players[id] = Object.assign({ n:String(n||"Экипаж").slice(0,18), s:S.order.length%SHIP_COLORS.length, p:0, ft:null }, extra||{});
+    S.order.push(id); return true;
+  }
+  function delPlayer(id){
+    const p=S.players[id]; if(!p) return;
+    if(p.guest) S.banned.add(id);
+    delete S.players[id]; S.order=S.order.filter(x=>x!==id);
+    if(p.guest && DB) fb("DELETE", "/rooms/"+ROOM+"/players/"+id.slice(2)).catch(()=>{});
+  }
+
+  function startRace(){
+    Sfx.unlock();
+    if(S.status==="countdown"||S.status==="running") return;
+    if(!S.order.length){ log("Сначала добавьте участников (QR с телефонов или тестовые катера)."); return; }
+    S.raceId++; S.order.forEach(id=>{ S.players[id].p=0; S.players[id].ft=null; });
+    S.left=S.duration; S.elapsedMs=0; S.count=3; S.goAt=Date.now()+3000; S.endAt=S.goAt+S.duration*1000;
+    S.showPodium=true; $("chk-show-podium").checked=true; S.status="countdown";
+    log("Отсчёт 3-2-1 запущен!"); pushMeta(true); pushBoard(true);
+  }
+
+  function loadHist(){ try{ const a=JSON.parse(ls(HIST_KEY)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function saveHist(a){ try{ ls(HIST_KEY, JSON.stringify(a.slice(0,100))); }catch(e){} }
+  function renderHist(){
+    const box=$("hist-list"), arr=loadHist();
+    if(!arr.length){ box.innerHTML='<div class="muted">Завершённых заездов пока нет.</div>'; return; }
+    const m=["🥇","🥈","🥉"];
+    box.innerHTML=arr.map(rec=>'<div class="hist-item"><div class="hist-head"><b>Заезд #'+esc(rec.raceId)+' · Комната '+esc(rec.room||ROOM)+'</b>'
+      + '<span class="hist-meta">Участников: '+esc(rec.total)+' · '+esc(rec.date||"")+' '+esc(rec.at||"")+'</span></div>'
+      + '<div class="hist-winners">'+(rec.winners||[]).map((w,i)=>
+        '<div class="hw-row p'+(i+1)+'"><span>'+(m[i]||"#"+(i+1))+'</span><span>🚤</span><span class="hw-nm">'+esc(w.n||"Экипаж")+'</span><span class="hw-tm">'+(w.ft!=null?fmtTime(w.ft):Math.round(w.p||0)+"%")+'</span></div>'
+      ).join("")+'</div></div>').join("");
+  }
+  function recordTop3(){
+    const allSorted = sortPlayers(S.order.map((id,i)=>{ const p=S.players[id]; return {id,n:p.n,s:p.s,p:Math.round(p.p*10)/10,ft:p.ft,o:i}; }));
+    if(!allSorted.length) return;
+    const d=new Date(), rec={
+      id:ROOM+"-"+S.raceId+"-"+d.getTime(), raceId:S.raceId, room:ROOM, total:allSorted.length,
+      date:d.toLocaleDateString("ru-RU"), at:d.toLocaleTimeString("ru-RU"),
+      winners:allSorted.slice(0,3).map((p,i)=>({rank:i+1,n:p.n,s:p.s,p:p.p,ft:p.ft}))
+    };
+    const arr=loadHist(); arr.unshift(rec); saveHist(arr); renderHist();
+    if(DB) fb("PUT","/rooms/"+ROOM+"/history/"+rec.id,rec).catch(()=>{});
+  }
+
+  function finishRace(){
+    if(S.status==="finished") return;
+    S.status="finished"; if(S.goAt&&Date.now()>S.goAt) S.elapsedMs=Math.min(S.duration*1000,Date.now()-S.goAt);
+    S.left=0; recordTop3(); Sfx.finish(); log("Финиш! Призёры Топ-3 зафиксированы в журнале.");
+    pushMeta(true); pushBoard(true);
+  }
+  function resetRace(){
+    S.showPodium=true; $("chk-show-podium").checked=true; S.status="idle"; S.left=S.duration;
+    S.elapsedMs=0; S.count=0; S.goAt=0; S.endAt=0;
+    S.order.forEach(id=>{ S.players[id].p=0; S.players[id].ft=null; });
+    log("Сброшено. Готовы к следующему заезду."); pushMeta(true); pushBoard(true);
+  }
+
+  function buildView(){
+    return {
+      room:ROOM, joinLink:buildJoinLink(), status:S.status, left:S.left, elapsedMs:S.elapsedMs,
+      count:S.count, raceId:S.raceId, screenMode:S.screenMode, showPodium:S.showPodium,
+      players:S.order.map((id,i)=>{ const p=S.players[id]; return {id,n:p.n,s:p.s,p:Math.round(p.p*10)/10,ft:p.ft,o:i}; })
+    };
+  }
+  function sendLocal(v){ if(bc) try{ bc.postMessage({t:"view", v}); }catch(e){} }
+  function pushMeta(force){
+    if(!DB||metaInflight) return; const now=performance.now(); if(!force&&now-lastMetaPush<450) return;
+    const meta={ status:S.status, dur:S.duration, left:Math.round(S.left*10)/10, elapsedMs:Math.round(S.elapsedMs),
+      total:S.order.length, count:S.count, raceId:S.raceId, clearId:S.clearId, goAt:S.goAt,
+      sens:S.sens, screenMode:S.screenMode, showPodium:S.showPodium, ts:Date.now() };
+    const js=JSON.stringify(meta); if(!force&&js===lastMetaJs&&now-lastMetaPush<2800) return;
+    metaInflight=true; lastMetaPush=now;
+    fb("PUT","/rooms/"+ROOM+"/pub/meta",meta).then(r=>{ if(r.ok) lastMetaJs=js; else setConnBadge("err","БД "+r.status); }).catch(()=>setConnBadge("err","Нет связи")).then(()=>{ metaInflight=false; });
+  }
+  function pushBoard(force){
+    if(!DB||boardInflight) return; const now=performance.now(); if(!force&&now-lastBoardPush<850) return;
+    const sorted=sortPlayers(S.order.map((id,i)=>{ const p=S.players[id]; return {id,n:p.n,s:p.s,p:Math.round(p.p*10)/10,ft:p.ft,o:i}; }));
+    const payload={ total:sorted.length, all:sorted.map(p=>[p.id,p.n,p.s,p.p,p.ft==null?-1:p.ft,p.o]), ts:Date.now() };
+    const ranks={}; sorted.forEach((p,i)=>{ if(p.id.startsWith("g_")) ranks[p.id.slice(2)]=i+1; });
+    const js=JSON.stringify(payload.all); if(!force&&js===lastBoardJs) return;
+    boardInflight=true; lastBoardPush=now;
+    Promise.all([fb("PUT","/rooms/"+ROOM+"/pub/board",payload), fb("PUT","/rooms/"+ROOM+"/pub/ranks",ranks)])
+      .then(([r1])=>{ if(r1.ok) lastBoardJs=js; }).catch(()=>{}).then(()=>{ boardInflight=false; });
+  }
+  function schedulePoll(ms){ if(pollTimer) clearTimeout(pollTimer); if(DB) pollTimer=setTimeout(pollGuests, ms); }
+  function pollGuests(){
+    if(!DB||pollInflight) return; pollInflight=true; const t0=Date.now();
+    fb("GET","/rooms/"+ROOM+"/players").then(async r=>{
+      if(!r.ok){ setConnBadge("err","Ошибка "+r.status); pollBackoff=Math.min(4000,pollBackoff*1.5); return; }
+      const cache=await r.json()||{}; setConnBadge("ok","Облако OK · "+(Date.now()-t0)+" мс"); pollBackoff=600;
+      Object.keys(cache).forEach(k=>{
+        const c=cache[k]; if(!c||typeof c!=="object") return;
+        if(typeof c.c==="number"&&c.c<S.clearId) return;
+        const id="g_"+k; if(S.banned.has(id)) return;
+        if(!S.players[id]&&S.order.length<MAX_PLAYERS) addPlayer(id, c.n||"Экипаж", {guest:true});
+        const p=S.players[id]; if(!p) return;
+        p.n=String(c.n||"Экипаж").slice(0,18);
+        if((S.status==="running"||S.status==="finished")&&c.r===S.raceId){
+          const np=Math.max(0,Math.min(100,+c.p||0)); if(np>p.p) p.p=np;
+          if(p.p>=100&&p.ft==null) p.ft=(typeof c.ft==="number"&&c.ft>=400)?Math.round(c.ft):Math.round(Math.max(400,Date.now()-S.goAt));
+        }
+      });
+    }).catch(()=>{ setConnBadge("err","Нет связи"); pollBackoff=Math.min(4000,pollBackoff*1.5); })
+      .then(()=>{ pollInflight=false; schedulePoll(pollBackoff); });
+  }
+
+  function tick(){
+    const nowPerf=performance.now(), dt=Math.min(0.4,(nowPerf-lastT)/1000); lastT=nowPerf; const now=Date.now();
+    if(S.status==="countdown"){
+      const rem=S.goAt-now; S.count=Math.max(1,Math.ceil(rem/1000));
+      if("c"+S.count!==lastSfxHost){ lastSfxHost="c"+S.count; Sfx.beep(); }
+      if(rem<=0){ S.status="running"; S.count=0; S.elapsedMs=0; lastSfxHost="go"+S.raceId; Sfx.go(); pushMeta(true); }
+    }
+    if(S.status==="running"){
+      S.elapsedMs=Math.max(0,now-S.goAt); S.left=Math.max(0,(S.endAt-now)/1000);
+      const pace=30/S.duration; let anyFin=false, allFin=S.order.length>0;
+      S.order.forEach(id=>{
+        const p=S.players[id];
+        if(p.ft==null){
+          if(p.bot) p.p+=(p.speed+(Math.random()-0.5)*3.2)*pace*dt;
+          p.p=Math.max(0,Math.min(100,p.p));
+          if(p.p>=100){ p.p=100; p.ft=Math.max(400,Math.round(now-S.goAt)); }
+        }
+        if(p.ft!=null) anyFin=true; else allFin=false;
+      });
+      if((S.stopOnFirst&&anyFin)||allFin||S.left<=0) finishRace();
+    }
+    const v=buildView(); renderStage(v,false); sendLocal(v);
+    $("p-counter").textContent=S.order.length+" / "+MAX_PLAYERS;
+    const lk=S.order.map(id=>id+":"+S.players[id].n+":"+(S.players[id].ft||"")).join("|");
+    if(lk!==listKey){
+      listKey=lk;
+      $("players").innerHTML=S.order.length
+        ? S.order.map(id=>{ const p=S.players[id]; return '<span class="chip"><span style="color:'+SHIP_COLORS[p.s%SHIP_COLORS.length]+'">🚤</span> <span class="cn">'+esc(p.n)+'</span>'+(p.ft!=null?' <span class="ct">'+fmtTime(p.ft)+'</span>':'')+' <b data-id="'+id+'">×</b></span>'; }).join("")
+        : '<span class="muted">Пока никого нет. Сканируйте QR-код с телефонов или добавьте тестовые катера.</span>';
+    }
+    pushMeta(false); pushBoard(false);
+  }
+
+  function refreshLinks(){
+    const jl=buildJoinLink(); $("join-link").value=jl; $("room-code").textContent=ROOM;
+    $("qr-target").innerHTML=qrSvg(jl)||'<div class="warnbox">Слишком длинная ссылка для QR.</div>';
+    stageQrKey="";
+  }
+  function addBots(cnt){
+    let a=0; for(let i=0;i<cnt;i++){ if(S.order.length>=MAX_PLAYERS) break; botN++; if(addPlayer("b"+botN,"Чиж-"+botN,{bot:true,speed:2.2+Math.random()*2.3})) a++; }
+    log("Добавлено катеров: "+a+" (всего "+S.order.length+" / "+MAX_PLAYERS+")."); pushBoard(true);
+  }
+  function setExact(val){
+    const target=Math.max(1,Math.min(MAX_PLAYERS,+val||1));
+    if(S.order.length<target) addBots(target-S.order.length);
+    else { S.order.filter(id=>S.players[id].bot).reverse().slice(0,S.order.length-target).forEach(delPlayer); pushBoard(true); }
+  }
+
+  $("btn-start").onclick=startRace;
+  $("btn-stop").onclick=()=>{ if(S.status==="running"||S.status==="countdown") finishRace(); };
+  $("btn-reset").onclick=resetRace;
+  $("btn-bots4").onclick=()=>addBots(4);
+  $("btn-bots20").onclick=()=>addBots(20);
+  $("btn-bots50").onclick=()=>addBots(50);
+  document.querySelectorAll(".bpreset").forEach(b=>b.onclick=()=>setExact(b.dataset.n));
+  $("btn-clear").onclick=()=>{ S.order=[]; S.players={}; S.banned.clear(); S.clearId++; botN=0; listKey=""; resetRace(); if(DB) fb("DELETE","/rooms/"+ROOM+"/players").catch(()=>{}); };
+  $("players").onclick=e=>{ const id=e.target.dataset&&e.target.dataset.id; if(id){ delPlayer(id); listKey=""; pushBoard(true); } };
+  $("chk-stop-first").onchange=e=>{ S.stopOnFirst=e.target.checked; };
+  $("chk-show-podium").onchange=e=>{ S.showPodium=e.target.checked; pushMeta(true); };
+  onTogglePodium=sh=>{ S.showPodium=!!sh; $("chk-show-podium").checked=!!sh; pushMeta(true); };
+  $("dur").oninput=e=>{ if(S.status==="idle"){ S.duration=+e.target.value; S.left=S.duration; $("dur-val").textContent=S.duration; pushMeta(true); } };
+  document.querySelectorAll(".durq").forEach(b=>b.onclick=()=>{ if(S.status==="idle"){ S.duration=+b.dataset.d; S.left=S.duration; $("dur").value=S.duration; $("dur-val").textContent=S.duration; pushMeta(true); } });
+  $("sens").oninput=e=>{ S.sens=+e.target.value; $("sens-val").textContent=S.sens; pushMeta(false); };
+  document.querySelectorAll("#smode-btns button").forEach(b=>b.onclick=()=>{ S.screenMode=b.dataset.m; document.querySelectorAll("#smode-btns button").forEach(x=>x.classList.toggle("active",x===b)); pushMeta(true); });
+
+  $("btn-sound").onclick=()=>{ Sfx.enabled=!Sfx.enabled; if(Sfx.enabled) Sfx.unlock(); $("btn-sound").textContent=Sfx.enabled?"🔊 Звук: Вкл":"🔇 Звук: Выкл"; };
+  $("btn-logout").onclick=()=>{ try{sessionStorage.removeItem(AUTH_KEY);localStorage.removeItem(AUTH_KEY);}catch(e){} location.reload(); };
+  const setSolo=on=>{ document.body.classList.toggle("solo",on); $("solo-ctrl").hidden=!on; };
+  $("btn-solo").onclick=()=>{ Sfx.unlock(); setSolo(true); };
+  $("solo-x").onclick=()=>setSolo(false);
+  $("solo-full").onclick=toggleFull;
+  $("btn-screen").onclick=()=>{ Sfx.unlock(); let w=null; try{w=window.open(buildScreenLink(),"brisk-screen-"+ROOM,"width=1280,height=720");}catch(e){} if(!w) setSolo(true); };
+
+  $("btn-csv").onclick=()=>{
+    const sorted=sortPlayers(S.order.map((id,i)=>{ const p=S.players[id]; return {n:p.n,p:p.p,ft:p.ft}; }));
+    const csv="\uFEFF"+[["Место","Экипаж","Маршрут %","Время (с)"]].concat(sorted.map((p,i)=>[i+1,'"'+p.n.replace(/"/g,'""')+'"',Math.round(p.p*10)/10,p.ft!=null?(p.ft/1000).toFixed(2):""])).map(r=>r.join(";")).join("\r\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download="brisk-regatta-"+ROOM+".csv"; a.click();
+  };
+  $("btn-hist-csv").onclick=()=>{
+    const arr=loadHist(); if(!arr.length) return;
+    const rows=[["Дата","Время","Комната","Заезд","Участников","Место","Экипаж","Время (с)"]];
+    arr.forEach(r=>(r.winners||[]).forEach((w,i)=>rows.push([r.date,r.at,r.room,r.raceId,r.total,i+1,'"'+String(w.n||"").replace(/"/g,'""')+'"',w.ft!=null?(w.ft/1000).toFixed(2):""])));
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(x=>x.join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"})); a.download="brisk-top3-"+ROOM+".csv"; a.click();
+  };
+  $("btn-hist-clear").onclick=()=>{ if(confirm("Очистить журнал призёров Топ-3?")){ saveHist([]); renderHist(); } };
+
+  $("db-url").value=DB; $("base-override").value=ls("eg_base")||"";
+  $("btn-db").onclick=()=>{ DB=cleanDb($("db-url").value); ls("eg_db",DB); refreshLinks(); if(DB) schedulePoll(100); };
+  $("btn-base").onclick=()=>{ const v=cleanBase($("base-override").value); ls("eg_base",v); BASE=v||cleanBase(location.href); refreshLinks(); };
+  $("btn-new-room").onclick=()=>{ ROOM=code(4); ls("brisk_room",ROOM); S.order=[]; S.players={}; S.banned.clear(); S.clearId++; lastMetaJs=""; lastBoardJs=""; refreshLinks(); if(DB){ schedulePoll(150); pushMeta(true); pushBoard(true); } };
+  $("btn-test-conn").onclick=()=>{
+    if(!DB){ $("conn-log").textContent="Укажите URL Firebase."; return; }
+    const t0=Date.now();
+    fb("PUT","/rooms/"+ROOM+"/ping",{t:t0}).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return fb("DELETE","/rooms/"+ROOM+"/ping"); })
+      .then(()=>{ setConnBadge("ok","OK · "+(Date.now()-t0)+" мс"); $("conn-log").textContent="✅ Связь с Firebase работает ("+(Date.now()-t0)+" мс)."; })
+      .catch(err=>{ setConnBadge("err","Ошибка"); $("conn-log").textContent="❌ "+err.message; });
+  };
+  $("btn-test-guest").onclick=()=>window.open(buildJoinLink(),"_blank");
+  $("btn-copy-link").onclick=()=>{ navigator.clipboard&&navigator.clipboard.writeText(buildJoinLink()).then(()=>log("Ссылка гостя скопирована.")); };
+  $("btn-copy-screen").onclick=()=>{ navigator.clipboard&&navigator.clipboard.writeText(buildScreenLink()).then(()=>log("Ссылка 2-го экрана скопирована.")); };
+  if(bc) bc.onmessage=e=>{ if(e.data&&e.data.t==="hello") sendLocal(buildView()); else if(e.data&&e.data.t==="hidePodium"&&onTogglePodium) onTogglePodium(false); };
+
+  renderHist(); refreshLinks(); if(DB) schedulePoll(200); setInterval(tick, 100);
+}
+
+/* =====================================================================
+   ВТОРОЙ ЭКРАН (?screen=ROOM)
+   ===================================================================== */
+function initScreen(){
+  document.body.classList.add("solo"); $("solo-ctrl").hidden=false; $("solo-x").hidden=true; $("solo-full").onclick=toggleFull;
+  document.title="БРИСК · Регата "+APP_VERSION+" ("+ROOM+")";
+  let lastBc=0, meta={}, board=[], recvAt=Date.now(), inflight=false, localHidePod=-1;
+  onTogglePodium=()=>{ localHidePod=meta.raceId||0; if(bc) try{bc.postMessage({t:"hidePodium"});}catch(e){} };
+  if(bc){
+    bc.onmessage=e=>{ if(e.data&&e.data.t==="view"){ lastBc=Date.now(); meta.raceId=e.data.v.raceId; renderStage(e.data.v,true); } };
+    bc.postMessage({t:"hello"});
+  }
+  function pollRemote(){
+    if(!DB||inflight) return; if(Date.now()-lastBc<2000){ setTimeout(pollRemote,1000); return; }
+    inflight=true;
+    Promise.all([fb("GET","/rooms/"+ROOM+"/pub/meta"), fb("GET","/rooms/"+ROOM+"/pub/board")])
+      .then(async([r1,r2])=>{
+        if(Date.now()-lastBc<2000) return;
+        if(r1.ok){ meta=await r1.json()||{}; recvAt=Date.now(); }
+        if(r2.ok){ const b=await r2.json()||{}; board=Array.isArray(b.all)?b.all.map((a,i)=>({id:a[0],n:a[1],s:a[2],p:a[3],ft:a[4]>=0?a[4]:null,o:typeof a[5]==="number"?a[5]:i})):[]; }
+        drawRemote();
+      }).catch(()=>{}).then(()=>{ inflight=false; setTimeout(pollRemote,700); });
+  }
+  function drawRemote(){
+    if(Date.now()-lastBc<2000) return;
+    const dt=Date.now()-recvAt, st=meta.status||"idle";
+    renderStage({
+      room:ROOM, joinLink:buildJoinLink(), status:st,
+      left:st==="running"?Math.max(0,(meta.left||0)-dt/1000):(meta.left||0),
+      elapsedMs:st==="running"?(meta.elapsedMs||0)+dt:(meta.elapsedMs||0),
+      count:meta.count||0, raceId:meta.raceId||0, screenMode:meta.screenMode||"auto",
+      showPodium:(meta.showPodium!==false)&&(localHidePod!==(meta.raceId||0)), players:board
+    }, true);
+  }
+  if(DB){ pollRemote(); setInterval(drawRemote,120); }
+  document.addEventListener("keydown",e=>{ if(e.key==="f"||e.key==="F"||e.key==="а"||e.key==="А") toggleFull(); });
+}
+
+/* =====================================================================
+   ГОСТЬ — МОБИЛЬНЫЙ ТЕЛЕФОН (ТОЛЬКО ТРЯСКА ВЛЕВО-ВПРАВО, БЕЗ МИКРОФОНА И БЕЗ КНОПОК!)
+   ===================================================================== */
+function initGuest(){
+  $("wrap").hidden=true; $("guest").hidden=false; $("g-room").textContent=ROOM;
+  document.title="БРИСК · Катер «Чиж» ("+ROOM+")";
+  if(!DB){ $("g-err").textContent="Нет адреса базы в QR-ссылке."; $("g-enter").disabled=true; return; }
+
+  let id=ss("brisk_id"); if(!id){ id=code(8); ss("brisk_id",id); }
+  $("g-name").value=ls("brisk_name")||"";
+
+  let meta=null, metaRecvAt=0, myRank=null, totalPlayers=0;
+  let name="", prog=0, ft=null, race=-1, clearId=0, kicked=false;
+  let localGoPerf=0, lastTick=performance.now(), lastSentJs="", lastPush=0, pushInflight=false, finSent=false, lastSt="idle", hbAt=0;
+
+  // Детектор тряски телефона (работает по всем осям — влево-вправо, вперёд-назад, вверх-вниз)
+  let shakeEnergy = 0, lastAx = 0, lastAy = 0, lastAz = 0, hasMotion = false;
+  function onMotion(e){
+    const acc = e.acceleration && (e.acceleration.x !== null)
+      ? e.acceleration
+      : e.accelerationIncludingGravity;
+    if(!acc) return;
+    hasMotion = true;
+    const x = acc.x || 0, y = acc.y || 0, z = acc.z || 0;
+    let mag = 0;
+    if(e.acceleration && e.acceleration.x !== null){
+      mag = Math.sqrt(x*x + y*y + z*z);
+    } else {
+      const dx = x - lastAx, dy = y - lastAy, dz = z - lastAz;
+      mag = Math.sqrt(dx*dx + dy*dy + dz*dz);
+      lastAx = x; lastAy = y; lastAz = z;
+    }
+    // Фильтруем мелкое дрожание рук, накапливаем энергию тряски
+    if(mag > 2.2){
+      shakeEnergy = Math.min(1.6, shakeEnergy + Math.min(0.45, (mag - 2.2) * 0.032));
+    }
+  }
+  async function enableShakeSensor(){
+    try{
+      if(typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function"){
+        const res = await DeviceMotionEvent.requestPermission();
+        if(res !== "granted"){
+          $("g-err").textContent = "Разрешите доступ к датчикам движения (Safari → Настройки), чтобы трясти телефон.";
+        }
+      }
+      window.addEventListener("devicemotion", onMotion, true);
+    }catch(err){
+      $("g-err").textContent = "Датчик движения недоступен. Убедитесь, что открыли ссылку по HTTPS (GitHub Pages).";
+    }
+  }
+
+  function vibrate(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+  function sendState(force){
+    if(kicked||pushInflight) return; const now=performance.now();
+    if(!force && now-lastPush<650+Math.random()*160) return;
+    const payload={ n:name, s:0, p:Math.round(prog*10)/10, r:race, c:clearId, ft:ft==null?-1:Math.round(ft) };
+    const js=JSON.stringify(payload); if(!force&&js===lastSentJs&&now-hbAt<9000) return;
+    pushInflight=true; lastPush=now;
+    fb("PUT","/rooms/"+ROOM+"/players/"+id,payload).then(r=>{
+      if(r.ok){ lastSentJs=js; hbAt=now; if(payload.ft>=400) finSent=true; $("g-conn").textContent="Связь: OK"; }
+      else $("g-conn").textContent="Ошибка "+r.status;
+    }).catch(()=>{ $("g-conn").textContent="Переподключение…"; }).then(()=>{ pushInflight=false; });
+  }
+  function pollMeta(){
+    const reqAt=Date.now();
+    fb("GET","/rooms/"+ROOM+"/pub/meta").then(async r=>{
+      if(!r.ok) return; const m=await r.json(); if(!m) return;
+      const rttHalf=Math.min(800,Math.max(0,(Date.now()-reqAt)/2));
+      const wasRun=lastSt==="running"; meta=m; metaRecvAt=Date.now();
+      if(typeof m.total==="number") totalPlayers=m.total;
+      if(typeof m.clearId==="number"&&m.clearId>clearId){ if(lastSentJs){ kicked=true; $("g-rejoin").hidden=false; } else clearId=m.clearId; }
+      if(typeof m.raceId==="number"&&m.raceId!==race){ race=m.raceId; prog=0; ft=null; finSent=false; localGoPerf=0; lastSentJs=""; shakeEnergy=0; }
+      if(m.status==="running"&&(!wasRun||!localGoPerf)){ localGoPerf=performance.now()-Math.max(0,(m.elapsedMs||0)+rttHalf); if(!wasRun) vibrate([80,40,80]); }
+      lastSt=m.status||"idle";
+    }).catch(()=>{}).then(()=>setTimeout(pollMeta,(meta&&meta.status==="running"?700:1100)+Math.random()*200));
+  }
+  function pollRank(){
+    fb("GET","/rooms/"+ROOM+"/pub/ranks/"+id).then(async r=>{ if(r.ok){ const rk=await r.json(); if(typeof rk==="number") myRank=rk; } })
+      .catch(()=>{}).then(()=>setTimeout(pollRank,meta&&meta.status==="running"?2500:5000));
+  }
+
+  $("btn-rejoin").onclick=()=>{ kicked=false; clearId=meta&&meta.clearId||clearId; prog=0; ft=null; finSent=false; lastSentJs=""; $("g-rejoin").hidden=true; sendState(true); };
+
+  $("g-enter").onclick = async()=>{
+    name = ($("g-name").value.trim() || "Экипаж").slice(0,18);
+    ls("brisk_name", name);
+    $("g-err").textContent = "";
+    // Запрашиваем доступ к акселерометру прямо по клику (обязательно для iOS Safari!)
+    await enableShakeSensor();
+    $("g-join").hidden=true; $("g-play").hidden=false;
+    try{ const r=await fb("GET","/rooms/"+ROOM+"/pub/meta"); if(r.ok){ const m=await r.json(); if(m){ meta=m; metaRecvAt=Date.now(); clearId=m.clearId||0; race=m.raceId||0; } } }catch(e){}
+    sendState(true); pollMeta(); pollRank(); setInterval(tick, 90);
+  };
+
+  function tick(){
+    const nowPerf=performance.now(), dt=Math.min(0.4,(nowPerf-lastTick)/1000); lastTick=nowPerf;
+    // Плавное затухание энергии тряски
+    shakeEnergy = Math.max(0, shakeEnergy - dt * 1.45);
+    const barPct = Math.min(100, Math.round(shakeEnergy * 85));
+    $("g-shake-bar").style.width = barPct + "%";
+
+    const m=meta||{}, st=m.status||"idle", dur=m.dur||45, sens=(typeof m.sens==="number"?m.sens:55);
+    const live = st==="running" && !kicked && ft==null;
+    const boost = shakeEnergy > 0.14;
+    if(live && boost){
+      const mult = 0.55 + (sens / 100) * 1.45;
+      const spd = Math.min(10.5, shakeEnergy * 6.8 * mult) * (30 / dur);
+      prog = Math.min(100, prog + spd * dt);
+      if(prog >= 100){
+        prog = 100;
+        ft = localGoPerf ? Math.max(400, nowPerf - localGoPerf) : Math.max(400, (m.elapsedMs||0)+(Date.now()-metaRecvAt));
+        vibrate(200); sendState(true);
+      } else { sendState(false); }
+    } else if(ft!=null && !finSent && !kicked && (st==="running"||st==="finished")){ sendState(true); }
+    else if(st==="idle" && !kicked){ sendState(false); }
+
+    const legTxt = prog < 35 ? "Выход: Кольский мост → залив"
+      : prog < 50 ? "Подход к острову Кильдин!"
+      : prog < 60 ? "Разворот за о. Кильдин! ⚓"
+      : prog < 100 ? "Возвращение в Мурманск!"
+      : "🏁 Финиш у Кольского моста!";
+    $("g-leg").textContent = legTxt;
+
+    if(kicked) $("g-status").textContent="Ведущий обновил регату";
+    else if(ft!=null) $("g-status").textContent="🏁 ФИНИШ! "+fmtTime(ft);
+    else if(st==="running") $("g-status").textContent=boost?"ПОЛНЫЙ ХОД! 🔥":"ТРЯСИ ТЕЛЕФОН! ⚡";
+    else if(st==="countdown") $("g-status").textContent="СТАРТ ЧЕРЕЗ "+Math.max(1,(m.count||1)-Math.floor((Date.now()-metaRecvAt)/1000));
+    else if(st==="finished") $("g-status").textContent="Финиш! Смотрите экран 🏆";
+    else $("g-status").textContent="Экипаж «"+name+"», ждём старта…";
+
+    const ring=$("g-ship-ring");
+    ring.classList.toggle("live", live);
+    ring.classList.toggle("boost", live && boost);
+    const tilt = Math.sin(nowPerf / 55) * Math.min(26, shakeEnergy * 32);
+    $("g-ship-svg").style.transform = "rotate("+tilt.toFixed(1)+"deg) scale("+(1+Math.min(0.22,shakeEnergy*0.18)).toFixed(2)+")";
+    $("g-ring-lbl").textContent = ft!=null ? "ФИНИШ!" : (live ? (boost ? "ПОЛНЫЙ ХОД!" : "ТРЯСИ!") : "ГОТОВ");
+
+    const elapsedSec = live&&localGoPerf ? (nowPerf-localGoPerf)/1000 : ft!=null ? ft/1000 : (m.elapsedMs||0)/1000;
+    $("g-pc").textContent = Math.round(prog)+"%";
+    $("g-bar").style.width = prog.toFixed(1)+"%";
+    $("g-time").textContent = (ft!=null?(ft/1000).toFixed(2):Math.max(0,elapsedSec).toFixed(1))+" с";
+    $("g-rank").textContent = myRank!=null ? ("#"+myRank+(totalPlayers?"/"+totalPlayers:"")) : "—";
+  }
+}
+
+/* ---------- SHA-256 вход ---------- */
+function sha256Hex(str){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const rotr=(n,x)=>(x>>>n)|(x<<(32-n)), msg=Array.from(new TextEncoder().encode(str)), bitLen=msg.length*8;
+  msg.push(0x80); while((msg.length%64)!==56) msg.push(0);
+  const hi=Math.floor(bitLen/0x100000000), lo=bitLen>>>0;
+  for(let i=3;i>=0;i--) msg.push((hi>>>(i*8))&0xff); for(let i=3;i>=0;i--) msg.push((lo>>>(i*8))&0xff);
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const w=new Array(64);
+  for(let i=0;i<msg.length;i+=64){
+    for(let j=0;j<16;j++) w[j]=((msg[i+j*4]<<24)|(msg[i+j*4+1]<<16)|(msg[i+j*4+2]<<8)|msg[i+j*4+3])>>>0;
+    for(let j=16;j<64;j++){ const s0=rotr(7,w[j-15])^rotr(18,w[j-15])^(w[j-15]>>>3), s1=rotr(17,w[j-2])^rotr(19,w[j-2])^(w[j-2]>>>10); w[j]=(w[j-16]+s0+w[j-7]+s1)>>>0; }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for(let j=0;j<64;j++){
+      const S1=rotr(6,e)^rotr(11,e)^rotr(25,e), ch=(e&f)^((~e)&g), t1=(h+S1+ch+K[j]+w[j])>>>0;
+      const S0=rotr(2,a)^rotr(13,a)^rotr(22,a), maj=(a&b)^(a&c)^(b&c), t2=(S0+maj)>>>0;
+      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+    }
+    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0; h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+  }
+  return [h0,h1,h2,h3,h4,h5,h6,h7].map(v=>v.toString(16).padStart(8,"0")).join("");
+}
+
+function launchHostWithAuth(){
+  document.title="БРИСК · Регата Кольского залива — Пульт ведущего ("+APP_VERSION+")";
+  if(ss(AUTH_KEY)===AUTH_HASH || ls(AUTH_KEY)===AUTH_HASH){ $("auth-gate").hidden=true; $("wrap").hidden=false; initHost(); return; }
+  $("wrap").hidden=true; $("auth-gate").hidden=false;
+  $("auth-eye").onclick=()=>{ const s=$("auth-pass").type==="password"; $("auth-pass").type=s?"text":"password"; $("auth-eye").textContent=s?"🙈":"👁"; };
+  $("auth-form").onsubmit=e=>{
+    e.preventDefault();
+    if(sha256Hex(AUTH_SALT+":"+($("auth-pass").value||""))===AUTH_HASH){
+      ss(AUTH_KEY,AUTH_HASH); if($("auth-rem").checked) ls(AUTH_KEY,AUTH_HASH);
+      $("auth-gate").hidden=true; $("wrap").hidden=false; $("auth-pass").value=""; initHost();
+    } else {
+      $("auth-err").textContent="Неверный пароль.";
+      $("auth-form").classList.remove("shake"); void $("auth-form").offsetWidth; $("auth-form").classList.add("shake");
+    }
+  };
+}
+
+if(MODE==="guest"){ $("wrap").hidden=true; initGuest(); }
+else if(MODE==="screen"){ $("wrap").hidden=false; initScreen(); }
+else { launchHostWithAuth(); }
+</script>
+</body>
+</html>
