@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#061428">
-<meta name="app-version" content="brisk-v15">
+<meta name="app-version" content="brisk-v16">
 <title>БРИСК · Регата 2027</title>
 <style>
 :root{
@@ -293,7 +293,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
     <div class="auth-logo"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0b2f6b"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#f58220" stroke-opacity=".7" stroke-width="2"/><path d="M16 40c6-12 24-16 34-8-6 10-22 14-34 8z" fill="#f58220"/><path d="M22 30l12-12 6 12H22z" fill="#fff"/><path d="M14 47c6 3 12-3 18 0s12-3 18 0" stroke="#47b8ff" stroke-width="3" stroke-linecap="round"/></svg></div>
     <h1 class="auth-title">БРИСК · Регата 2027</h1>
     <div class="auth-author">т/х «Чиж» · Козочки 🐐</div>
-    <div class="auth-role">Пульт ведущего · v15 (тонкие линии + музыка)</div>
+    <div class="auth-role">Пульт ведущего · v16 (фарватер строго по воде)</div>
     <div class="auth-field">
       <input id="auth-pass" type="password" placeholder="Введите пароль ведущего" autocomplete="current-password" required>
       <button id="auth-eye" class="auth-eye" type="button" aria-label="Показать пароль">👁</button>
@@ -316,7 +316,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
     <div class="brand-lockup">
       <div class="brand-ico"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0b2f6b"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#f58220" stroke-opacity=".7" stroke-width="2"/><path d="M16 40c6-12 24-16 34-8-6 10-22 14-34 8z" fill="#f58220"/><path d="M22 30l12-12 6 12H22z" fill="#fff"/><path d="M14 47c6 3 12-3 18 0s12-3 18 0" stroke="#47b8ff" stroke-width="3" stroke-linecap="round"/></svg></div>
       <div class="brand-txt">
-        <div class="brand-main">БРИСК · Новогодняя регата <span style="color:var(--muted);font-size:12px">v15</span></div>
+        <div class="brand-main">БРИСК · Новогодняя регата <span style="color:var(--muted);font-size:12px">v16</span></div>
         <div class="brand-sub">До 10 участников · 3 круга на «Чиже» + 1 мин на 🐐 через Североморск-3</div>
       </div>
     </div>
@@ -346,19 +346,8 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
 
       <!-- ВОДНЫЙ МАРШРУТ (3 круга, чётко по воде Кольского залива, еле-видный штрихпунктир) -->
       <path id="route-path"
-        d="M 294,548
-           C 298,504 328,468 386,442
-           C 448,414 500,382 532,336
-           C 562,292 588,232 590,170
-           C 592,102 642,44 742,26
-           C 842,10 960,12 1020,52
-           C 1064,80 1052,140 988,162
-           C 918,184 804,162 718,142
-           C 650,126 614,174 606,242
-           C 598,308 566,368 518,412
-           C 468,456 376,478 322,506
-           C 304,516 298,532 294,548"
-        fill="none" stroke="rgba(255,190,110,0.34)" stroke-width="1.6" stroke-dasharray="6 4 1.5 4" stroke-linecap="round"/>
+        d="M 309,550 L 311,515 L 309,480 L 312,445 L 320,412 L 348,398 L 395,398 L 442,386 L 482,368 L 512,338 L 542,305 L 565,268 L 572,225 L 560,178 L 565,130 L 615,92 L 700,62 L 790,22 L 895,16 L 1000,32 L 1055,72 L 1025,118 L 950,132 L 855,128 L 775,118 L 690,108 L 615,118 L 572,155 L 568,200 L 574,248 L 565,288 L 536,322 L 505,352 L 465,378 L 418,396 L 362,404 L 324,418 L 315,452 L 311,492 L 309,550"
+        fill="none" stroke="rgba(255,205,130,0.42)" stroke-width="1.6" stroke-dasharray="6 4 1.5 4" stroke-linecap="round" stroke-linejoin="round"/>
 
       <!-- СУХОПУТНЫЙ МАРШРУТ НА КОЗЛИКЕ 🐐 через Североморск-3 (еле-видный штрихпунктир) -->
       <path id="land-path"
@@ -371,11 +360,11 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
         fill="none" stroke="rgba(120,255,195,0.32)" stroke-width="1.6" stroke-dasharray="5 4 1.5 4" stroke-linecap="round"/>
 
       <!-- Ключевые точки на карте -->
-      <circle cx="1044" cy="96" r="10" fill="#f58220" stroke="#fff" stroke-width="2.5"/>
-      <rect x="1058" y="80" width="112" height="28" rx="9" fill="rgba(4,16,34,0.88)" stroke="#f58220" stroke-width="1.6"/>
-      <text x="1114" y="99" text-anchor="middle" fill="#ffe4bf" font-size="13" font-weight="800">о. Кильдин</text>
+      <circle cx="1055" cy="72" r="10" fill="#f58220" stroke="#fff" stroke-width="2.5"/>
+      <rect x="1070" y="56" width="112" height="28" rx="9" fill="rgba(4,16,34,0.88)" stroke="#f58220" stroke-width="1.6"/>
+      <text x="1126" y="75" text-anchor="middle" fill="#ffe4bf" font-size="13" font-weight="800">о. Кильдин</text>
 
-      <circle cx="294" cy="548" r="9" fill="#3ddc97" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="309" cy="550" r="9" fill="#3ddc97" stroke="#fff" stroke-width="2.5"/>
       <rect x="148" y="534" width="136" height="28" rx="9" fill="rgba(4,16,34,0.88)" stroke="#3ddc97" stroke-width="1.6"/>
       <text x="216" y="553" text-anchor="middle" fill="#8cffc9" font-size="12.5" font-weight="900">Кольский мост</text>
 
@@ -561,7 +550,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
 <script>
 "use strict";
 const DEFAULT_DB = "https://elki-gonki-default-rtdb.europe-west1.firebasedatabase.app";
-const APP_VERSION = "brisk-v15";
+const APP_VERSION = "brisk-v16";
 const MAX_PLAYERS = 10;
 const AUTH_SALT = "elki-mg-2026";
 const AUTH_HASH = "2464982afb4b467c1bc4274a637d3a86495b1b30efed6e7b87d8bf7ada2fa9a8";
@@ -594,7 +583,7 @@ let BASE = (MODE==="host" && ls("eg_base")) ? cleanBase(ls("eg_base")) : cleanBa
 function fmtTime(ms){ return (ms==null || !isFinite(ms) || ms<0) ? "—" : (ms/1000).toFixed(2)+" с"; }
 function fmtClock(sec){ sec=Math.max(0,Math.ceil(sec)); const m=Math.floor(sec/60), s=sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
 function buildJoinLink(){ const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : ""; return BASE + "?join=" + ROOM + useDb; }
-function buildScreenLink(){ const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : ""; return BASE + "?screen=" + ROOM + "&v=15" + useDb; }
+function buildScreenLink(){ const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : ""; return BASE + "?screen=" + ROOM + "&v=16" + useDb; }
 
 /* ---------- Звуки ---------- */
 const Sfx = {
@@ -608,7 +597,7 @@ const Sfx = {
 document.addEventListener("pointerdown", ()=>Sfx.unlock(), {passive:true});
 
 let bc = null;
-try{ bc = new BroadcastChannel("brisk-regatta-v15-"+ROOM); }catch(e){}
+try{ bc = new BroadcastChannel("brisk-regatta-v16-"+ROOM); }catch(e){}
 function fb(method, path, data){
   const opt = { method, cache: "no-store" };
   if(data !== undefined) opt.body = JSON.stringify(data);
