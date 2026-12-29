@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#061428">
-<meta name="app-version" content="brisk-v14">
+<meta name="app-version" content="brisk-v15">
 <title>БРИСК · Регата 2027</title>
 <style>
 :root{
@@ -293,7 +293,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
     <div class="auth-logo"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0b2f6b"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#f58220" stroke-opacity=".7" stroke-width="2"/><path d="M16 40c6-12 24-16 34-8-6 10-22 14-34 8z" fill="#f58220"/><path d="M22 30l12-12 6 12H22z" fill="#fff"/><path d="M14 47c6 3 12-3 18 0s12-3 18 0" stroke="#47b8ff" stroke-width="3" stroke-linecap="round"/></svg></div>
     <h1 class="auth-title">БРИСК · Регата 2027</h1>
     <div class="auth-author">т/х «Чиж» · Козочки 🐐</div>
-    <div class="auth-role">Пульт ведущего · до 10 участников · v14</div>
+    <div class="auth-role">Пульт ведущего · v15 (тонкие линии + музыка)</div>
     <div class="auth-field">
       <input id="auth-pass" type="password" placeholder="Введите пароль ведущего" autocomplete="current-password" required>
       <button id="auth-eye" class="auth-eye" type="button" aria-label="Показать пароль">👁</button>
@@ -316,7 +316,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
     <div class="brand-lockup">
       <div class="brand-ico"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0b2f6b"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#f58220" stroke-opacity=".7" stroke-width="2"/><path d="M16 40c6-12 24-16 34-8-6 10-22 14-34 8z" fill="#f58220"/><path d="M22 30l12-12 6 12H22z" fill="#fff"/><path d="M14 47c6 3 12-3 18 0s12-3 18 0" stroke="#47b8ff" stroke-width="3" stroke-linecap="round"/></svg></div>
       <div class="brand-txt">
-        <div class="brand-main">БРИСК · Новогодняя регата <span style="color:var(--muted);font-size:12px">v14</span></div>
+        <div class="brand-main">БРИСК · Новогодняя регата <span style="color:var(--muted);font-size:12px">v15</span></div>
         <div class="brand-sub">До 10 участников · 3 круга на «Чиже» + 1 мин на 🐐 через Североморск-3</div>
       </div>
     </div>
@@ -344,36 +344,23 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
       </defs>
       <rect width="1280" height="720" fill="rgba(5,16,32,0.18)"/>
 
-      <!-- ВОДНЫЙ МАРШРУТ (3 круга): Кольский мост -> залив -> о. Кильдин -> Кольский мост -->
+      <!-- ВОДНЫЙ МАРШРУТ (3 круга, чётко по воде Кольского залива, еле-видный штрихпунктир) -->
       <path id="route-path"
         d="M 294,548
-           C 300,502 325,468 380,446
-           C 442,422 496,396 530,350
-           C 562,306 588,242 590,174
-           C 592,102 645,42 742,26
-           C 842,10 960,12 1022,52
-           C 1068,82 1054,142 988,162
+           C 298,504 328,468 386,442
+           C 448,414 500,382 532,336
+           C 562,292 588,232 590,170
+           C 592,102 642,44 742,26
+           C 842,10 960,12 1020,52
+           C 1064,80 1052,140 988,162
            C 918,184 804,162 718,142
            C 650,126 614,174 606,242
-           C 598,308 568,368 518,412
-           C 468,456 376,476 322,506
+           C 598,308 566,368 518,412
+           C 468,456 376,478 322,506
            C 304,516 298,532 294,548"
-        fill="none" stroke="rgba(245,130,32,0.32)" stroke-width="11" stroke-linecap="round"/>
-      <path d="M 294,548
-           C 300,502 325,468 380,446
-           C 442,422 496,396 530,350
-           C 562,306 588,242 590,174
-           C 592,102 645,42 742,26
-           C 842,10 960,12 1022,52
-           C 1068,82 1054,142 988,162
-           C 918,184 804,162 718,142
-           C 650,126 614,174 606,242
-           C 598,308 568,368 518,412
-           C 468,456 376,476 322,506
-           C 304,516 298,532 294,548"
-        fill="none" stroke="#ff9f38" stroke-width="3.5" stroke-dasharray="11 8" stroke-linecap="round" filter="url(#glowOrange)"/>
+        fill="none" stroke="rgba(255,190,110,0.34)" stroke-width="1.6" stroke-dasharray="6 4 1.5 4" stroke-linecap="round"/>
 
-      <!-- СУХОПУТНЫЙ МАРШРУТ НА КОЗЛИКЕ 🐐: Кольский мост -> восток -> Североморск-3 -> Щукозеро -> Североморск -> ул. Профсоюзов, 24, пом. 1 -->
+      <!-- СУХОПУТНЫЙ МАРШРУТ НА КОЗЛИКЕ 🐐 через Североморск-3 (еле-видный штрихпунктир) -->
       <path id="land-path"
         d="M 294,548
            C 340,582 415,612 525,618
@@ -381,14 +368,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
            C 808,544 795,488 748,448
            C 700,408 615,395 545,405
            C 482,414 410,446 342,482"
-        fill="none" stroke="rgba(61,220,151,0.34)" stroke-width="11" stroke-linecap="round"/>
-      <path d="M 294,548
-           C 340,582 415,612 525,618
-           C 625,624 720,608 770,572
-           C 808,544 795,488 748,448
-           C 700,408 615,395 545,405
-           C 482,414 410,446 342,482"
-        fill="none" stroke="#3ddc97" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round" filter="url(#glowGreen)"/>
+        fill="none" stroke="rgba(120,255,195,0.32)" stroke-width="1.6" stroke-dasharray="5 4 1.5 4" stroke-linecap="round"/>
 
       <!-- Ключевые точки на карте -->
       <circle cx="1044" cy="96" r="10" fill="#f58220" stroke="#fff" stroke-width="2.5"/>
@@ -463,6 +443,14 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
       </div>
       <div id="players" class="players-box"></div>
       <div id="host-log" class="muted" style="margin-top:6px"></div>
+      <div class="row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)">
+        <span class="muted">🎵 Музыка старта (MP3/WAV):</span>
+        <input id="music-file" type="file" accept="audio/*" style="font-size:12px;max-width:220px">
+        <button id="btn-music-play" class="secondary sm" type="button">▶</button>
+        <button id="btn-music-stop" class="secondary sm" type="button">⏹</button>
+        <span id="music-name" class="muted" style="font-size:11.5px">не выбрана</span>
+      </div>
+      <audio id="bg-music" loop></audio>
     </div>
 
     <div class="card">
@@ -573,7 +561,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
 <script>
 "use strict";
 const DEFAULT_DB = "https://elki-gonki-default-rtdb.europe-west1.firebasedatabase.app";
-const APP_VERSION = "brisk-v14";
+const APP_VERSION = "brisk-v15";
 const MAX_PLAYERS = 10;
 const AUTH_SALT = "elki-mg-2026";
 const AUTH_HASH = "2464982afb4b467c1bc4274a637d3a86495b1b30efed6e7b87d8bf7ada2fa9a8";
@@ -606,7 +594,7 @@ let BASE = (MODE==="host" && ls("eg_base")) ? cleanBase(ls("eg_base")) : cleanBa
 function fmtTime(ms){ return (ms==null || !isFinite(ms) || ms<0) ? "—" : (ms/1000).toFixed(2)+" с"; }
 function fmtClock(sec){ sec=Math.max(0,Math.ceil(sec)); const m=Math.floor(sec/60), s=sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
 function buildJoinLink(){ const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : ""; return BASE + "?join=" + ROOM + useDb; }
-function buildScreenLink(){ const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : ""; return BASE + "?screen=" + ROOM + "&v=14" + useDb; }
+function buildScreenLink(){ const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : ""; return BASE + "?screen=" + ROOM + "&v=15" + useDb; }
 
 /* ---------- Звуки ---------- */
 const Sfx = {
@@ -620,7 +608,7 @@ const Sfx = {
 document.addEventListener("pointerdown", ()=>Sfx.unlock(), {passive:true});
 
 let bc = null;
-try{ bc = new BroadcastChannel("brisk-regatta-v14-"+ROOM); }catch(e){}
+try{ bc = new BroadcastChannel("brisk-regatta-v15-"+ROOM); }catch(e){}
 function fb(method, path, data){
   const opt = { method, cache: "no-store" };
   if(data !== undefined) opt.body = JSON.stringify(data);
@@ -873,6 +861,23 @@ function initHost(){
   const S = { status:"idle", duration:240, left:240, elapsedMs:0, count:0, raceId:0, clearId:0, goAt:0, endAt:0, stopOnFirst:false, screenMode:"auto", showPodium:true, sens:55, players:{}, order:[], banned:new Set() };
   let botN=0, lastT=performance.now(), lastMetaPush=0, lastMetaJs="", metaInflight=false, lastBoardPush=0, lastBoardJs="", boardInflight=false, pollTimer=null, pollInflight=false, pollBackoff=650, listKey="", lastSfxHost="";
   const log=t=>{$("host-log").textContent=t;};
+
+  // Музыка старта гонки (выбор локального MP3/WAV файла)
+  const bgMusic = $("bg-music");
+  if($("music-file")){
+    $("music-file").onchange = e => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      bgMusic.src = URL.createObjectURL(f);
+      bgMusic.volume = 0.65;
+      $("music-name").textContent = f.name;
+    };
+    $("btn-music-play").onclick = () => { if(bgMusic.src) bgMusic.play().catch(()=>{}); };
+    $("btn-music-stop").onclick = () => { bgMusic.pause(); bgMusic.currentTime = 0; };
+  }
+  function playStartMusic(){ if(bgMusic && bgMusic.src && Sfx.enabled){ bgMusic.currentTime = 0; bgMusic.play().catch(()=>{}); } }
+  function stopStartMusic(){ if(bgMusic){ bgMusic.pause(); } }
+
   const setConnBadge=(cls,txt)=>{$("conn-badge").className="badge "+cls;$("conn-badge-txt").textContent=txt;};
   if(location.protocol==="file:") $("file-warn").hidden=false;
 
@@ -912,11 +917,11 @@ function initHost(){
   function finishRace(){
     if(S.status==="finished") return; S.status="finished";
     if(S.goAt&&Date.now()>S.goAt) S.elapsedMs=Math.min(S.duration*1000,Date.now()-S.goAt);
-    S.left=0; recordTop3(); Sfx.finish(); log("Финиш! Призёры Топ-3 зафиксированы."); pushMeta(true); pushBoard(true);
+    S.left=0; recordTop3(); Sfx.finish(); stopStartMusic(); log("Финиш! Призёры Топ-3 зафиксированы."); pushMeta(true); pushBoard(true);
   }
   function resetRace(){
     S.showPodium=true; $("chk-show-podium").checked=true; S.status="idle"; S.left=S.duration; S.elapsedMs=0; S.count=0; S.goAt=0; S.endAt=0;
-    S.order.forEach(id=>{S.players[id].p=0;S.players[id].ft=null;}); log("Сброшено."); pushMeta(true); pushBoard(true);
+    S.order.forEach(id=>{S.players[id].p=0;S.players[id].ft=null;}); stopStartMusic(); log("Сброшено."); pushMeta(true); pushBoard(true);
   }
   function buildView(){ return { room:ROOM, joinLink:buildJoinLink(), status:S.status, left:S.left, elapsedMs:S.elapsedMs, count:S.count, raceId:S.raceId, screenMode:S.screenMode, showPodium:S.showPodium, players:S.order.map((id,i)=>{const p=S.players[id]; return {id,n:p.n,s:p.s,p:Math.round(p.p*10)/10,ft:p.ft,o:i};}) }; }
   function sendLocal(v){ if(bc) try{bc.postMessage({t:"view",v});}catch(e){} }
@@ -959,7 +964,7 @@ function initHost(){
     if(S.status==="countdown"){
       const rem=S.goAt-now; S.count=Math.max(1,Math.ceil(rem/1000));
       if("c"+S.count!==lastSfxHost){lastSfxHost="c"+S.count; Sfx.beep();}
-      if(rem<=0){S.status="running";S.count=0;S.elapsedMs=0;lastSfxHost="go"+S.raceId;Sfx.go();pushMeta(true);}
+      if(rem<=0){S.status="running";S.count=0;S.elapsedMs=0;lastSfxHost="go"+S.raceId;Sfx.go();playStartMusic();pushMeta(true);}
     }
     if(S.status==="running"){
       S.elapsedMs=Math.max(0,now-S.goAt); S.left=Math.max(0,(S.endAt-now)/1000);
